@@ -8,8 +8,8 @@ abstract public class Particle {
     protected String color;
 
     public Particle(int[] fieldSize) {
-        this.x = random() * fieldSize[0];
-        this.y = random() * fieldSize[1];
+        this.x = random() * (fieldSize[0] - 100);
+        this.y = random() * (fieldSize[1] - 100);
     }
 
     public double getX() {

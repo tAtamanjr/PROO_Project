@@ -1,9 +1,9 @@
 package Handlers;
 
-import javax.swing.*;
+import Frames.SettingsFrame;
 
 public class SettingHandler {
     public SettingHandler() {
-        JFrame settings = new JFrame();
+        SettingsFrame testS = new SettingsFrame();
     }
 }

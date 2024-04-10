@@ -7,7 +7,8 @@ public class SettingsFrame extends JFrame {
 
     public SettingsFrame() {
         super("Settings");
-        setSize(300, 300);
+        setLocation(500, 0);
+        setSize(300, 550);
         setLayout(null);
         setVisible(true);
     }
