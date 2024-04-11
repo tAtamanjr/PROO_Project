@@ -1,6 +1,6 @@
 # Symulator ruchu cząstek - Projekt PROO
-## Oleksandr Bolbat, Szymon Bartosik
+Oleksandr Bolbat, Szymon Bartosik
 
-###Opis
+### Opis
 
 Celem projektu jest graficzna symulacja ruchu cząsek w 2D o parametrach (masa, wielkość, pęwd itd.) ustalanch przez użytkownika w przestrzeni ograniczonej nieruchomymi obiektami o róznych kształtach rozmieszczanych na płaszczyźnie przez użytkownika.
