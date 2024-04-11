@@ -1,0 +1,42 @@
+//
+// Info about average lightnings' parameters
+//
+
+Lightning types:
+    - Cloud-to-cloud;
+    - Cloud-to-ground;
+    - Intracloud;
+    - Positive cloud-to-ground; don't try at home;
+
+Cloud-to-cloud:
+    - q: 10 ... 35          C;
+    - U: 100 ... 1000       MV;
+    - I: 1 ... 10           kA;
+    - t: 1 ... 200          µs;
+    - v: 0.1 ... 1 * 10^3   m/s;
+    - Q: 0.1 ... 1          GJ;
+
+Cloud-to-ground:
+    - q = 5  ... 20         C;
+    - U = 10 ... 120        MV;
+    - I = 10 ... 200        kA;
+    - I = 20 ... 30         kA;     (Average)
+    - t = 30                µs;
+    - v = 60 ... 140 * 10^3 km/h;
+    - Q = 1                 GJ;     (Average)
+
+Intracloud:
+    - q: 1 ... 10           C;
+    - U: 5 ... 50           MV;
+    - I: 1 ... 30           kA;
+    - t: 1 ... 200          µs;
+    - v: 0.1 ... 1 * 10^3   m/s;
+    - Q: 0.1 ... 1          GJ;
+
+Positive cloud-to-ground:
+    - q: 300 ... 500        C;
+    - U: 10 ... 100         MV;
+    - I: 10 ... 50          kA;
+    - t: 5 ... 20           µs;
+    - v: 0.1 ... 1 * 10^3   m/s;
+    - Q: 1 ... 5            GJ;
