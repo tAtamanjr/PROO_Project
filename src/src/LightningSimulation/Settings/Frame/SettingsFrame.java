@@ -1,4 +1,4 @@
-package Frames;
+package LightningSimulation.Settings.Frame;
 
 import javax.swing.*;
 

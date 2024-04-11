@@ -1,8 +1,8 @@
-package Handlers;
+package LightningSimulation.Simulation;
 
-import Frames.SimulationFrame;
-import Particles.AirParticle;
-import Particles.Particle;
+import LightningSimulation.Simulation.Frame.SimulationFrame;
+import LightningSimulation.Simulation.Frame.Particles.AirParticle;
+import LightningSimulation.Simulation.Frame.Particles.Particle;
 
 import java.util.ArrayList;
 import java.util.concurrent.TimeUnit;

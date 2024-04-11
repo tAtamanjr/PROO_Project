@@ -1,4 +1,4 @@
-package OtherClasses;
+package LightningSimulation.Other;
 
 /**AUTHOR: NICHOLAS SEWARD
  * EMAIL: nicholas.seward@gmail.com

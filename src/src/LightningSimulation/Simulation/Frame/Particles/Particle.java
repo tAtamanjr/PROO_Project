@@ -1,4 +1,4 @@
-package Particles;
+package LightningSimulation.Simulation.Frame.Particles;
 
 import static java.lang.Math.random;
 

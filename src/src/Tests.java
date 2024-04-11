@@ -1,5 +1,5 @@
-import Handlers.SettingHandler;
-import Handlers.SimulationHandler;
+import LightningSimulation.Settings.SettingHandler;
+import LightningSimulation.Simulation.SimulationHandler;
 
 public class Tests {
     public static void main(String[] args) {

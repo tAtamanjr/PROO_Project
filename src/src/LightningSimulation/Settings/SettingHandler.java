@@ -1,6 +1,6 @@
-package Handlers;
+package LightningSimulation.Settings;
 
-import Frames.SettingsFrame;
+import LightningSimulation.Settings.Frame.SettingsFrame;
 
 public class SettingHandler {
     public SettingHandler() {

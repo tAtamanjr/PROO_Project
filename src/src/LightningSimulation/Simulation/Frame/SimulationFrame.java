@@ -1,7 +1,7 @@
-package Frames;
+package LightningSimulation.Simulation.Frame;
 
-import OtherClasses.Turtle;
-import Particles.Particle;
+import LightningSimulation.Other.Turtle;
+import LightningSimulation.Simulation.Frame.Particles.Particle;
 
 import static java.lang.Math.random;
 
