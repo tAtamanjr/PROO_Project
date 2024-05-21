@@ -1,110 +1,83 @@
 package DiffusionSimulator;
 
-import DiffusionSimulator.Framework.Camera;
 import DiffusionSimulator.Framework.SimulationFrame;
+import DiffusionSimulator.Framework.SimulationBody;
+import DiffusionSimulator.Framework.Camera;
 
-import DiffusionSimulator.Particles.Particle;
 import org.dyn4j.collision.CategoryFilter;
+
 import org.dyn4j.dynamics.BodyFixture;
+
 import org.dyn4j.geometry.Geometry;
-import org.dyn4j.geometry.Link;
 import org.dyn4j.geometry.MassType;
 import org.dyn4j.geometry.Vector2;
+import org.dyn4j.geometry.Link;
 
+import org.dyn4j.world.World;
+
+import java.util.ArrayList;
 import java.util.List;
 
+import java.awt.*;
+
 public class DiffusionSimulator extends SimulationFrame {
-    private static final CategoryFilter ALL = new CategoryFilter(1, Long.MAX_VALUE);
-    private static final CategoryFilter BALL = new CategoryFilter(2, Long.MAX_VALUE);
-    private static final CategoryFilter PIN = new CategoryFilter(4, 1 | 2 | 8);
-    private static final CategoryFilter NOT_BALL = new CategoryFilter(8, 1 | 4);
+	private static final CategoryFilter ALL = new CategoryFilter(1, Long.MAX_VALUE);
+	private static final CategoryFilter BALL = new CategoryFilter(2, Long.MAX_VALUE);
 
-    public DiffusionSimulator() {
-        super("Diffusion Simulator");
-    }
+	public static void main(String[] args) {
+		DiffusionSimulator simulation = new DiffusionSimulator();
+		simulation.run();
+	}
 
-    protected void initializeWorld() {
-        Particle floor = new Particle();
-        BodyFixture fixture = floor.addFixture(Geometry.createRectangle(15.0, 0.2), 0.9);
-        fixture.setFilter(ALL);
-        floor.setMass(MassType.INFINITE);
-        this.world.addBody(floor);
+	public DiffusionSimulator() {
+		super("Diffusion Simulator");
+	}
 
-        Particle wall = new Particle();
-        fixture = wall.addFixture(Geometry.createRectangle(0.2, 3.0));
-        fixture.setFilter(NOT_BALL);
-        wall.setMass(MassType.INFINITE);
-        wall.translate(7.0, 1.5);
-        this.world.addBody(wall);
+	protected void initializeWorld() {
+		this.world.setGravity(World.ZERO_GRAVITY);
+		SimulationBody floor = new SimulationBody(Color.BLACK);
+		BodyFixture fixture = floor.addFixture(Geometry.createRectangle(15.0, 0.2), 0.9);
+		fixture.setFilter(ALL);
 
-        Particle top = new Particle();
-        fixture = top.addFixture(Geometry.createRectangle(2.0, 0.2));
-        fixture.setFilter(ALL);
-        fixture = top.addFixture(Geometry.createRectangle(1.0, 0.2));
-        fixture.setFilter(ALL);
-        fixture.getShape().rotate(Math.toDegrees(60));
-        fixture.getShape().translate(-1.25, -0.25);
-        top.setMass(MassType.INFINITE);
-        top.translate(6.0, 2.0);
-        this.world.addBody(top);
+		SimulationBody channel = new SimulationBody(Color.BLACK);
+		Vector2[] walls = new Vector2[] {
+				new Vector2(10.0, 10.0),
+				new Vector2(10.0, -10.0),
+				new Vector2(-10.0, -10.0),
+				new Vector2(-10.0, 10.0),
+				new Vector2(10.0, 10.0),
+		};
+		List<Link> links = Geometry.createLinks(walls, false);
+		for (Link link : links) {
+			channel.addFixture(link);
+		}
+		channel.setMass(MassType.INFINITE);
+		this.world.addBody(channel);
 
-        Particle channel = new Particle();
-        Vector2[] verts = new Vector2[] {
-                new Vector2(7.0, 0.5),
-                new Vector2(8.0, 0.5),
-                new Vector2(8.5, 0.25),
-                new Vector2(9.0, 0.0),
-                new Vector2(8.5, -0.25),
-                new Vector2(8.0, -0.5),
-                new Vector2(-8.0, -1.0),
-                new Vector2(-9.0, -0.5),
-                new Vector2(-10.0, 0.0),
-                new Vector2(-9.0, 0.5),
-                new Vector2(-8.0, 1.0)
-        };
-        List<Link> links = Geometry.createLinks(verts, false);
-        for (Link link : links) {
-            channel.addFixture(link);
-        }
-        channel.setMass(MassType.INFINITE);
-        this.world.addBody(channel);
+		fixture = new BodyFixture(Geometry.createCircle(0.5));
+		fixture.setDensity(1000);
+		fixture.setRestitution(0.5);
+		fixture.setFilter(BALL);
 
-        Particle bowlingBall = new Particle();
-        fixture = new BodyFixture(Geometry.createCircle(0.109));
-        fixture.setDensity(194.82);
-        fixture.setRestitution(0.5);
-        fixture.setFilter(BALL);
-        bowlingBall.addFixture(fixture);
-        bowlingBall.setMass(MassType.NORMAL);
-        bowlingBall.setLinearVelocity(new Vector2(10.0, 0.0));
-        bowlingBall.setAngularDamping(0.5);
-        bowlingBall.translate(-3.0, 0.1);
-        this.world.addBody(bowlingBall);
+		ArrayList<SimulationBody> particles = new ArrayList<>();
+		for (int i = 0; i < 100; i++) {
+			particles.add(new SimulationBody(Color.GRAY));
+		}
 
-        // create some pins
-        double x = 6;
-        for (int i = 0; i < 10; i++) {
-            Particle pin = new Particle();
-            BodyFixture bf = pin.addFixture(Geometry.createRectangle(0.1, 0.5), 2.0, 0.5, 0.6);
-            bf.setFilter(PIN);
-            pin.setMass(MassType.NORMAL);
-            pin.translate(x, 0.1 + 0.25);
-            this.world.addBody(pin);
-            x += 0.06;
-        }
-    }
-
-    protected void initializeSettings() {}
-
-    protected void initializeCamera(Camera camera) {
-        super.initializeCamera(camera);
-        camera.scale = 64.0;
-        camera.offsetX = -150.0;
-        camera.offsetY = -100.0;
-    }
-
-    public static void main(String[] args) {
-        DiffusionSimulator simulation = new DiffusionSimulator();
-        simulation.run();
-    }
+		for (SimulationBody particle : particles) {
+			particle.addFixture(fixture);
+			particle.setMass(MassType.NORMAL);
+			particle.setLinearVelocity(new Vector2(Math.random() * 20 - 10, Math.random() * 20 - 10));
+			particle.setAngularDamping(0.01);
+			particle.translate(Math.random() * 10 - 5, Math.random() * 10 - 5);
+			this.world.addBody(particle);
+		}
+	}
+	
+	protected void initializeCamera(Camera camera) {
+		super.initializeCamera(camera);
+		camera.scale = 30;
+		camera.offsetX = 0;
+		camera.offsetY = 0;
+	}
 }
