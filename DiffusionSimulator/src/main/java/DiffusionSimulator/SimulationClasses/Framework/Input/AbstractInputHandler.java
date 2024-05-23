@@ -1,4 +1,4 @@
-package DiffusionSimulator.Framework.Input;
+package DiffusionSimulator.SimulationClasses.Framework.Input;
 
 import java.util.ArrayList;
 import java.util.List;

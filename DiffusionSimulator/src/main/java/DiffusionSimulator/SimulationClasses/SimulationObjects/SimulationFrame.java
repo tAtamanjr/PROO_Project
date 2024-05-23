@@ -1,11 +1,9 @@
-package DiffusionSimulator.Framework;
+package DiffusionSimulator.SimulationClasses.SimulationObjects;
 
-import DiffusionSimulator.Framework.Input.BooleanStateKeyboardInputHandler;
-import DiffusionSimulator.Framework.Input.ToggleStateKeyboardInputHandler;
+import static java.awt.Color.WHITE;
 
-import org.dyn4j.dynamics.joint.DistanceJoint;
-import org.dyn4j.dynamics.joint.PinJoint;
-import org.dyn4j.dynamics.joint.Joint;
+import DiffusionSimulator.SimulationClasses.Framework.Input.BooleanStateKeyboardInputHandler;
+import DiffusionSimulator.SimulationClasses.Framework.Input.ToggleStateKeyboardInputHandler;
 
 import org.dyn4j.world.World;
 
@@ -14,22 +12,15 @@ import javax.swing.UIManager;
 import javax.swing.JFrame;
 
 import java.awt.image.BufferStrategy;
-
+import java.awt.geom.AffineTransform;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.KeyEvent;
-
-import java.awt.geom.AffineTransform;
-import java.awt.geom.Line2D;
-
-import static java.awt.Color.WHITE;
-
 import java.awt.RenderingHints;
 import java.awt.Graphics2D;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.awt.Canvas;
-import java.awt.Color;
 
 public abstract class SimulationFrame extends JFrame {
 	final double NANO_TO_BASE = 1.0e9;
@@ -37,7 +28,7 @@ public abstract class SimulationFrame extends JFrame {
 	protected final World<SimulationBody> world;
 	protected final Canvas canvas;
 
-	private final Camera camera;
+	private final double scale = 3;
 
 	private boolean stopped;
 	private long stepNumber;
@@ -50,8 +41,7 @@ public abstract class SimulationFrame extends JFrame {
 
 	public SimulationFrame(String name) {
 		super(name);
-		
-		this.camera = new Camera();
+
 		this.world = new World<>();
 		
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -122,12 +112,6 @@ public abstract class SimulationFrame extends JFrame {
 	}
 
 	protected abstract void initializeWorld();
-
-	protected void initializeCamera(Camera camera) {
-		camera.scale = 16.0;
-		camera.offsetX = 0.0;
-		camera.offsetY = 0.0;
-	}
 	
 	private void printControl(String name, String input, String message) {
 		System.out.printf("%1$-18s %2$-8s %3$s%n", name, input, message);
@@ -147,7 +131,6 @@ public abstract class SimulationFrame extends JFrame {
 	private void initializeSettings() {}
 
 	private void initializeSimulation() {
-		this.initializeCamera(this.camera);
 		this.initializeSettings();
 		this.initializeWorld();
 	}
@@ -185,7 +168,7 @@ public abstract class SimulationFrame extends JFrame {
     	double elapsedTime = (double)diff / NANO_TO_BASE;
 
     	AffineTransform tx = g.getTransform();
-		g.translate(this.camera.offsetX, this.camera.offsetY);
+		g.translate(0, 0);
 		this.render(g);
 		g.setTransform(tx);
 
@@ -235,40 +218,10 @@ public abstract class SimulationFrame extends JFrame {
 			SimulationBody body = this.world.getBody(i);
 			this.render(g, body);
 		}
-		for (int i = 0; i < this.world.getJointCount(); i++) {
-			Joint<SimulationBody> j = this.world.getJoint(i);
-			if (j instanceof DistanceJoint<SimulationBody> dj) {
-                Line2D.Double vn = new Line2D.Double(
-						dj.getAnchor1().x * this.camera.scale, 
-						dj.getAnchor1().y * this.camera.scale, 
-						dj.getAnchor2().x * this.camera.scale, 
-						dj.getAnchor2().y * this.camera.scale);
-				double target = dj.getRestDistance();
-				double val = Math.abs(target - dj.getAnchor1().distance(dj.getAnchor2())) * 100;
-				int red = (int)Math.floor(Math.min(val, 255));
-				g.setColor(new Color(red, 0, 0));
-				g.draw(vn);
-			} else if (j instanceof PinJoint<SimulationBody> pj) {
-                Line2D.Double vn = new Line2D.Double(
-						pj.getTarget().x * this.camera.scale, 
-						pj.getTarget().y * this.camera.scale, 
-						pj.getAnchor().x * this.camera.scale, 
-						pj.getAnchor().y * this.camera.scale);
-				double max = pj.getMaximumSpringForce();
-				if (!pj.isSpringEnabled() ) {
-					max = pj.getMaximumCorrectionForce();
-				}
-				double val = pj.getReactionForce(this.world.getTimeStep().getInverseDeltaTime()).getMagnitude();
-				int red = (int)Math.floor((val / max) * 255);
-				g.setColor(new Color(red, 0, 0));
-				g.draw(vn);
-			}
-		}
 	}
 
 	private void render(Graphics2D g, SimulationBody body) {
-		Color color = body.getColor();
-		body.render(g, this.camera.scale, color);
+		body.render(g, this.scale);
 	}
 
 	private void handleEvents() {

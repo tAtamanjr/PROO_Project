@@ -1,4 +1,4 @@
-package DiffusionSimulator.Framework.Input;
+package DiffusionSimulator.SimulationClasses.Framework.Input;
 
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;

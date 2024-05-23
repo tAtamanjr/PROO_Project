@@ -1,4 +1,4 @@
-package DiffusionSimulator.Framework.Input;
+package DiffusionSimulator.SimulationClasses.Framework.Input;
 
 public final class Key {
 	public final int key;
