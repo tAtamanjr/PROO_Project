@@ -16,11 +16,10 @@ public class Main {
         input.add(p2);
         input.add(p3);
         Plotter wykres = new Plotter(200);
+        wykres.calculateData(input);
         var e = new ArrayList<>(wykres.getEnergyData());
         for (Double energy : e) {
             System.out.println(energy);
-        }
-
-        wykres.run();
+        }  
     }
 }

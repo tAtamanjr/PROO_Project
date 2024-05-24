@@ -4,26 +4,21 @@ import java.awt.*;
 import java.util.*;
 import javax.swing.*;
 
-public class Plotter extends JPanel implements Runnable {
+public class Plotter extends JPanel {
     private ArrayList<Particle> inputData;
     private ArrayList<Double> energyData;
     
     private double epsilon = 20;
 
-    //private LinkedHashMap energyHistogram;
-
-    private ArrayList<Double> energyScale;
-    private ArrayList<Integer> energyCount;
+    private LinkedHashMap<Double,Integer> energyHistogram;
 
     public Plotter(double epsilon) {
 
         inputData = new ArrayList<>();
 
         energyData = new ArrayList<>();
-        
-        energyScale = new ArrayList<>();
 
-        energyCount = new ArrayList<>();
+        energyHistogram = new LinkedHashMap<>();
         
     }
 
@@ -31,15 +26,11 @@ public class Plotter extends JPanel implements Runnable {
         return energyData;
     }
 
-    public ArrayList<Integer> getEnergyCount() {
-        return energyCount;
-    }
-
     public void setEspislon(double newEpsilon) {
         this.epsilon = newEpsilon;
     }
 
-    private void calculateData (ArrayList<Particle> inputData) {
+    public void calculateData (ArrayList<Particle> inputData) {
 
         this.inputData = new ArrayList<>(inputData);
 
@@ -48,27 +39,15 @@ public class Plotter extends JPanel implements Runnable {
         double maxEnergy = Collections.max(energyData);
 
         for (double i = 1; i <= maxEnergy/epsilon + 1; i++) {
-            energyScale.add(i*epsilon);
+            energyHistogram.put(i*epsilon, 0);
         }
 
-        for (int i = 0; i <= energyScale.size(); i++) {
-            energyCount.add(i, 0);
-        }
-
-        for (int i =  0; i < energyScale.size(); i++) {
+        for(Double energyScaleKey : energyHistogram.keySet()) {
             for (Double energyInputValue : energyData) {
-                if (Math.abs(energyScale.get(i) - energyInputValue) < epsilon) {
-                    energyCount.set(i,energyCount.get(i) + 1);
+                if (Math.abs(energyScaleKey - energyInputValue) < epsilon) {
+                    energyHistogram.put(energyScaleKey, energyHistogram.get(energyScaleKey) + 1);
                 }
             }
         }
-
-    }
-
-    @Override
-    public void run() {
-        
-        calculateData(inputData);
-
     }
 }
