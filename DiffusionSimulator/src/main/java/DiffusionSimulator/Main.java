@@ -15,10 +15,12 @@ public class Main {
         input.add(p1);
         input.add(p2);
         input.add(p3);
-        Plotter wykres = new Plotter(input);
-        var e = new ArrayList<>(wykres.getEnergiesData());
+        Plotter wykres = new Plotter(200);
+        var e = new ArrayList<>(wykres.getEnergyData());
         for (Double energy : e) {
             System.out.println(energy);
         }
+
+        wykres.run();
     }
 }
