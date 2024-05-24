@@ -1,4 +1,4 @@
-package DiffusionSimulator.SimulationClasses.Framework.Input;
+package DiffusionSimulator.SimulationClasses.Other.Input;
 
 import java.awt.Component;
 

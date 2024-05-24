@@ -1,16 +1,15 @@
 package DiffusionSimulator.SimulationClasses;
 
-import DiffusionSimulator.SimulationClasses.SimulationObjects.SimulationFrame;
-import DiffusionSimulator.SimulationClasses.SimulationObjects.ParticleParams;
-import DiffusionSimulator.SimulationClasses.SimulationObjects.SimulationBody;
-import DiffusionSimulator.SimulationClasses.SimulationObjects.Particle;
-import DiffusionSimulator.SimulationClasses.SimulationObjects.Walls;
+import DiffusionSimulator.SimulationClasses.Particles.ParticleParams;
+import DiffusionSimulator.SimulationClasses.Other.ParentClasses.SimulationFrame;
+import DiffusionSimulator.SimulationClasses.Particles.Particle;
+import DiffusionSimulator.SimulationClasses.Particles.SimulationParams;
+import DiffusionSimulator.SimulationClasses.Walls.Walls;
 
 import org.dyn4j.world.World;
 
-import java.util.ArrayList;
-
 public class DiffusionSimulator extends SimulationFrame {
+	final SimulationParams simParams = new SimulationParams(4, 1, 100, 100, 8, 2, 200, 50);
 	final double fieldSize = 200;
 
 	public static void main(String[] args) {
@@ -26,19 +25,16 @@ public class DiffusionSimulator extends SimulationFrame {
 		this.world.setGravity(World.ZERO_GRAVITY);
 		this.world.addBody(new Walls(this.fieldSize));
 
-		ParticleParams params = new ParticleParams(
-				5,
-				100,
-				3,
-				100,
-				0,
-				0,
-				this.fieldSize
-		);
+		ParticleParams params1 = new ParticleParams(fieldSize, simParams.getParticles1());
 
-		ArrayList<SimulationBody> particles = new ArrayList<>();
-		for (int i = 0; i < 100; i++) {
-			particles.add(new Particle(params, this.world));
+		for (int i = 0; i < simParams.getCount1(); i++) {
+			world.addBody(new Particle(params1));
+		}
+
+		ParticleParams params2 = new ParticleParams(fieldSize, simParams.getParticles2());
+
+		for (int i = 0; i < simParams.getCount2(); i++) {
+			world.addBody(new Particle(params2));
 		}
 	}
 }

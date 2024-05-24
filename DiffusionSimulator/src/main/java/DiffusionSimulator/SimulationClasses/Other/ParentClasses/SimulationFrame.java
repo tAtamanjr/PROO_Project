@@ -1,10 +1,9 @@
-package DiffusionSimulator.SimulationClasses.SimulationObjects;
+package DiffusionSimulator.SimulationClasses.Other.ParentClasses;
 
 import static java.awt.Color.WHITE;
 
-import DiffusionSimulator.SimulationClasses.Framework.Input.BooleanStateKeyboardInputHandler;
-import DiffusionSimulator.SimulationClasses.Framework.Input.ToggleStateKeyboardInputHandler;
-
+import DiffusionSimulator.SimulationClasses.Other.Input.BooleanStateKeyboardInputHandler;
+import DiffusionSimulator.SimulationClasses.Other.Input.ToggleStateKeyboardInputHandler;
 import org.dyn4j.world.World;
 
 import javax.swing.UnsupportedLookAndFeelException;
@@ -135,7 +134,7 @@ public abstract class SimulationFrame extends JFrame {
 		this.initializeWorld();
 	}
 
-	private void start() {
+	protected void start() {
 		this.initializeSimulation();
 
 		this.last = System.nanoTime();

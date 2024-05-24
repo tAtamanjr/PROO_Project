@@ -1,4 +1,4 @@
-package DiffusionSimulator.SimulationClasses.SimulationObjects;
+package DiffusionSimulator.SimulationClasses.Other.ParentClasses;
 
 import org.dyn4j.dynamics.BodyFixture;
 import org.dyn4j.dynamics.Body;

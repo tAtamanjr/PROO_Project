@@ -1,8 +1,9 @@
-package DiffusionSimulator.SimulationClasses.SimulationObjects;
+package DiffusionSimulator.SimulationClasses.Walls;
 
 import static org.dyn4j.geometry.MassType.INFINITE;
 import static java.awt.Color.BLACK;
 
+import DiffusionSimulator.SimulationClasses.Other.ParentClasses.SimulationBody;
 import org.dyn4j.dynamics.BodyFixture;
 import org.dyn4j.geometry.Geometry;
 import org.dyn4j.geometry.Vector2;
