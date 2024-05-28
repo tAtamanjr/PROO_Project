@@ -28,10 +28,10 @@ public class DiffusionSimulator extends SimulationFrame {
 				100,
 				4,
 				1,
-				50,
+				100,
 				6,
 				2,
-				70
+				150
 		);
 	}
 }

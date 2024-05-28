@@ -29,35 +29,20 @@ public class SimulationModel {
         this.world.addBody(new Walls());
     }
 
-    public void updateObjects(
-            int leftSideParticlesAmount, int rightSideParticlesAmount,
-            double leftSideParticlesSize, double leftSideParticlesMass, double leftSideParticlesSpeed,
-            double rightSideParticlesSize, double rightSideParticlesMass, double rightSideParticlesSpeed
-    ) {
-
+    public void updateObjects(int lspa, int rspa,
+                              double lsps, double lspm, double lspse,
+                              double rsps, double rspm, double rspse) {
         this.clear();
 
-        for (int i = 0; i < leftSideParticlesAmount; i++) {
-            Particle particle = new Particle(
-                    colorForLeftSideParticles,
-                    getFixture(leftSideParticlesSize),
-                    leftSideParticlesMass,
-                    leftSideParticlesSpeed
-            );
-            this.leftSideParticles.add(particle);
-            this.world.addBody(particle);
-        }
+        addParticles(
+                0, lspa,
+                lsps, lspm, lspse
+        );
 
-        for (int i = 0; i < rightSideParticlesAmount; i++) {
-            Particle particle = new Particle(
-                    colorForRightSideParticles,
-                    getFixture(rightSideParticlesSize),
-                    rightSideParticlesMass,
-                    rightSideParticlesSpeed
-            );
-            this.rightSideParticles.add(particle);
-            this.world.addBody(particle);
-        }
+        addParticles(
+                1, rspa,
+                rsps, rspm, rspse
+        );
     }
 
     public HashSet<Particle> getLeftSideParticles() {
@@ -78,5 +63,26 @@ public class SimulationModel {
         fixture.setFilter(new CategoryFilter(2, Long.MAX_VALUE));
 
         return fixture;
+    }
+
+    private void addParticle(int op, Particle particle) {
+        if (op == 0) {
+            this.leftSideParticles.add(particle);
+        } else {
+            this.rightSideParticles.add(particle);
+        }
+        this.world.addBody(particle);
+    }
+
+    private void addParticles(int op, int amount, double size, double mass, double speed) {
+           for (int i = 0; i < amount; i++) {
+               Particle particle = new Particle(
+                       ((op == 0) ? colorForLeftSideParticles : colorForRightSideParticles),
+                       getFixture(size),
+                       mass,
+                       speed
+               );
+               this.addParticle(op, particle);
+           }
     }
 }
