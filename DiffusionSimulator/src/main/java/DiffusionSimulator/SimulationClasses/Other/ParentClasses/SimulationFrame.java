@@ -1,12 +1,18 @@
 package DiffusionSimulator.SimulationClasses.Other.ParentClasses;
 
 import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.cameraScale;
+
 import static java.awt.Color.WHITE;
 
 import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
+
 import DiffusionSimulator.Simulation.SimulationObjects.Particle;
+
+import DiffusionSimulator.Simulation.Other.SimulationParameters;
+
 import DiffusionSimulator.SimulationClasses.Other.Input.BooleanStateKeyboardInputHandler;
 import DiffusionSimulator.SimulationClasses.Other.Input.ToggleStateKeyboardInputHandler;
+
 import org.dyn4j.dynamics.Body;
 import org.dyn4j.world.World;
 
@@ -27,6 +33,17 @@ import java.awt.Canvas;
 
 public abstract class SimulationFrame extends JFrame {
 	final double NANO_TO_BASE = 1.0e9;
+
+	protected final SimulationParameters sp = new SimulationParameters(
+			100,
+			100,
+			4,
+			1,
+			100,
+			6,
+			2,
+			150
+	);
 
 	protected final SimulationModel model;
 	protected final World<Body> world;
@@ -98,8 +115,7 @@ public abstract class SimulationFrame extends JFrame {
 		this.stepNumber = 0;
 		this.world.removeAllBodiesAndJoints();
 		this.world.removeAllListeners();
-		this.model.clear();
-		this.initializeSettings();
+		this.model.updateObjects(sp);
 		this.initializeWorld();
 	}
 
@@ -116,15 +132,8 @@ public abstract class SimulationFrame extends JFrame {
 
 	protected abstract void initializeWorld();
 
-	private void initializeSettings() {}
-
-	private void initializeSimulation() {
-		this.initializeSettings();
-		this.initializeWorld();
-	}
-
 	protected void start() {
-		this.initializeSimulation();
+		this.initializeWorld();
 
 		this.last = System.nanoTime();
 		this.canvas.setIgnoreRepaint(true);

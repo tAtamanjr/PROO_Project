@@ -27,12 +27,12 @@ public class SimulationModel {
 
     public SimulationModel(World<Body> world) {
         this.world = world;
-
-        this.world.addBody(new Walls());
     }
 
     public void updateObjects(SimulationParameters sp) {
         this.clear();
+
+        this.world.addBody(new Walls());
 
         addParticles(
                 0, sp.lspa(),
@@ -53,7 +53,7 @@ public class SimulationModel {
         return this.rightSideParticles;
     }
 
-    public void clear() {
+    private void clear() {
         this.leftSideParticles.clear();
         this.rightSideParticles.clear();
     }
