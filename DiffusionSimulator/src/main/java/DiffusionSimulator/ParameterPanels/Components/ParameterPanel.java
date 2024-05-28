@@ -7,10 +7,12 @@ import java.awt.GridBagLayout;
 import java.awt.Dimension;
 
 public class ParameterPanel extends JPanel {
-    private static final Dimension sizePanel = new Dimension(100, 100);
-    private static final Dimension sizeComp = new Dimension(100, 50);
+    private static final Dimension sizeMainPanel = new Dimension(150, 400);
+    private static final Dimension sizePanel = new Dimension(150, 100);
+    private static final Dimension sizeComp = new Dimension(150, 50);
 
     public ParameterPanel() {
+        setSizes(this, sizeMainPanel);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.add(getPanel("Mass", new int[] {10, 50, 5, 20}));
         this.add(getPanel("Size", new int[] {10, 50, 5, 20}));
