@@ -3,8 +3,6 @@ package DiffusionSimulator.Simulation.SimulationObjects;
 import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.getVelocityForParticle;
 import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.fieldSize;
 
-import DiffusionSimulator.Simulation.Other.ParticlesParameters;
-
 import org.dyn4j.dynamics.BodyFixture;
 import org.dyn4j.dynamics.Body;
 
@@ -22,20 +20,20 @@ import java.awt.Color;
 public class Particle extends Body {
     private final Color color;
 
-    public Particle(ParticlesParameters parameters) {
-        this.color = parameters.getColor();
+    public Particle(Color color, BodyFixture fixture, double mass, double speed) {
+        this.color = color;
 
-        this.addFixture(parameters.getFixture());
+        this.addFixture(fixture);
 
         this.translate(
-                Math.random() * (fieldSize - parameters.getFixture().getShape().getRadius() * 2)
-                        - (fieldSize - parameters.getFixture().getShape().getRadius()) / 2,
-                Math.random() * (fieldSize - parameters.getFixture().getShape().getRadius() * 2)
-                        - (fieldSize - parameters.getFixture().getShape().getRadius()) / 2);
+                Math.random() * (fieldSize - fixture.getShape().getRadius() * 2)
+                        - (fieldSize - fixture.getShape().getRadius()) / 2,
+                Math.random() * (fieldSize - fixture.getShape().getRadius() * 2)
+                        - (fieldSize - fixture.getShape().getRadius()) / 2);
 
-        this.setMass(new Mass(this.getFixtures().getFirst().getShape().getCenter(), parameters.getMass(), 1));
+        this.setMass(new Mass(this.getFixtures().getFirst().getShape().getCenter(), mass, 1));
 
-        this.setLinearVelocity(getVelocityForParticle(parameters.getSpeed()));
+        this.setLinearVelocity(getVelocityForParticle(speed));
     }
 
     public void render(Graphics2D g, double scale) {

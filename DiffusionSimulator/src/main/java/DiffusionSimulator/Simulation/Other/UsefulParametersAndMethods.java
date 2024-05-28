@@ -5,7 +5,7 @@ import static java.awt.Color.RED;
 
 import org.dyn4j.geometry.Vector2;
 
-import java.awt.*;
+import java.awt.Color;
 
 
 public class UsefulParametersAndMethods {

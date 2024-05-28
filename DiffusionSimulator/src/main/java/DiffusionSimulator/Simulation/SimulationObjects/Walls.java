@@ -1,11 +1,13 @@
 package DiffusionSimulator.Simulation.SimulationObjects;
 
 import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.fieldSize;
+
 import static org.dyn4j.geometry.MassType.INFINITE;
 
 import org.dyn4j.geometry.Geometry;
 import org.dyn4j.geometry.Vector2;
 import org.dyn4j.geometry.Link;
+
 import org.dyn4j.dynamics.Body;
 
 import java.util.List;
