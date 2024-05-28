@@ -1,10 +1,11 @@
 package DiffusionSimulator.SimulationClasses;
 
+import DiffusionSimulator.Simulation.SimulationObjects.Particle;
 import DiffusionSimulator.SimulationClasses.Other.ParentClasses.SimulationFrame;
 
 import DiffusionSimulator.Simulation.Other.SimulationParameters;
 
-import DiffusionSimulator.Simulation.SimulationModel;
+import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
 
 import org.dyn4j.world.World;
 
@@ -29,12 +30,22 @@ public class DiffusionSimulator extends SimulationFrame {
 	public DiffusionSimulator() {
 		super("Diffusion Simulator");
 
-		this.model = new SimulationModel(this.world);
+		this.model = new SimulationModel();
 	}
 
 	protected void initializeWorld() {
 		this.world.setGravity(World.ZERO_GRAVITY);
 
 		this.model.setObjects(simulationParameters);
+
+		this.world.addBody(this.model.getWalls());
+
+		for (Particle particle : this.model.getLeftSideParticles()) {
+			world.addBody(particle);
+		}
+
+		for (Particle particle : this.model.getRightSideParticles()) {
+			world.addBody(particle);
+		}
 	}
 }
