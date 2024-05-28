@@ -1,13 +1,11 @@
 package DiffusionSimulator.SimulationClasses;
 
+import DiffusionSimulator.Simulation.Other.SimulationParameters;
 import DiffusionSimulator.SimulationClasses.Other.ParentClasses.SimulationFrame;
-
-import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
 
 import org.dyn4j.world.World;
 
 public class DiffusionSimulator extends SimulationFrame {
-	private final SimulationModel model;
 
 	public static void main(String[] args) {
 		DiffusionSimulator simulation = new DiffusionSimulator();
@@ -16,14 +14,12 @@ public class DiffusionSimulator extends SimulationFrame {
 
 	public DiffusionSimulator() {
 		super("Diffusion Simulator");
-
-		this.model = new SimulationModel(this.world);
 	}
 
 	protected void initializeWorld() {
 		this.world.setGravity(World.ZERO_GRAVITY);
 
-		this.model.updateObjects(
+		SimulationParameters sp = new SimulationParameters(
 				100,
 				100,
 				4,
@@ -33,5 +29,7 @@ public class DiffusionSimulator extends SimulationFrame {
 				2,
 				150
 		);
+
+		this.model.updateObjects(sp);
 	}
 }

@@ -3,6 +3,7 @@ package DiffusionSimulator.SimulationClasses.Other.ParentClasses;
 import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.cameraScale;
 import static java.awt.Color.WHITE;
 
+import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
 import DiffusionSimulator.Simulation.SimulationObjects.Particle;
 import DiffusionSimulator.SimulationClasses.Other.Input.BooleanStateKeyboardInputHandler;
 import DiffusionSimulator.SimulationClasses.Other.Input.ToggleStateKeyboardInputHandler;
@@ -27,7 +28,8 @@ import java.awt.Canvas;
 public abstract class SimulationFrame extends JFrame {
 	final double NANO_TO_BASE = 1.0e9;
 
-		protected final World<Body> world;
+	protected final SimulationModel model;
+	protected final World<Body> world;
 	protected final Canvas canvas;
 
 	private boolean stopped;
@@ -43,6 +45,8 @@ public abstract class SimulationFrame extends JFrame {
 		super(name);
 
 		this.world = new World<>();
+
+		this.model = new SimulationModel(this.world);
 		
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -79,8 +83,6 @@ public abstract class SimulationFrame extends JFrame {
 		this.printStepNumber = new ToggleStateKeyboardInputHandler(this.canvas, KeyEvent.VK_NUMPAD1, KeyEvent.VK_1);
 		
 		this.printStepNumber.install();
-		
-		this.printControls();
 	}
 
 	public void stop() {
@@ -96,6 +98,7 @@ public abstract class SimulationFrame extends JFrame {
 		this.stepNumber = 0;
 		this.world.removeAllBodiesAndJoints();
 		this.world.removeAllListeners();
+		this.model.clear();
 		this.initializeSettings();
 		this.initializeWorld();
 	}
@@ -112,21 +115,6 @@ public abstract class SimulationFrame extends JFrame {
 	}
 
 	protected abstract void initializeWorld();
-	
-	private void printControl(String name, String input, String message) {
-		System.out.printf("%1$-18s %2$-8s %3$s%n", name, input, message);
-	}
-	
-	private void printControls() {
-		System.out.println("Controls:");
-		System.out.println("------------------------------------------------------------------------------");
-		printControl("Name", "Input", "Description");
-		System.out.println("------------------------------------------------------------------------------");
-		printControl("Pause", "Space", "Use the space bar to pause/unpause");
-		printControl("Step", "Enter", "Use the enter key to step the scene when paused");
-		printControl("Reset", "r", "Use the r key to reset the simulation");
-		printControl("Print Step", "1", "Use the 1 key to print the scene step number");
-	}
 
 	private void initializeSettings() {}
 

@@ -6,6 +6,8 @@ import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.col
 import DiffusionSimulator.Simulation.SimulationObjects.Particle;
 import DiffusionSimulator.Simulation.SimulationObjects.Walls;
 
+import DiffusionSimulator.Simulation.Other.SimulationParameters;
+
 import org.dyn4j.collision.CategoryFilter;
 
 import org.dyn4j.dynamics.BodyFixture;
@@ -29,19 +31,17 @@ public class SimulationModel {
         this.world.addBody(new Walls());
     }
 
-    public void updateObjects(int lspa, int rspa,
-                              double lsps, double lspm, double lspse,
-                              double rsps, double rspm, double rspse) {
+    public void updateObjects(SimulationParameters sp) {
         this.clear();
 
         addParticles(
-                0, lspa,
-                lsps, lspm, lspse
+                0, sp.lspa,
+                sp.lsps, sp.lspm, sp.lspse
         );
 
         addParticles(
-                1, rspa,
-                rsps, rspm, rspse
+                1, sp.rspa,
+                sp.rsps, sp.rspm, sp.rspse
         );
     }
 
@@ -53,7 +53,7 @@ public class SimulationModel {
         return this.rightSideParticles;
     }
 
-    private void clear() {
+    public void clear() {
         this.leftSideParticles.clear();
         this.rightSideParticles.clear();
     }
