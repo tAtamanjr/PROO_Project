@@ -1,9 +1,12 @@
 package DiffusionSimulator.SimulationClasses.Other.ParentClasses;
 
+import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.cameraScale;
 import static java.awt.Color.WHITE;
 
+import DiffusionSimulator.Simulation.SimulationObjects.Particle;
 import DiffusionSimulator.SimulationClasses.Other.Input.BooleanStateKeyboardInputHandler;
 import DiffusionSimulator.SimulationClasses.Other.Input.ToggleStateKeyboardInputHandler;
+import org.dyn4j.dynamics.Body;
 import org.dyn4j.world.World;
 
 import javax.swing.UnsupportedLookAndFeelException;
@@ -24,10 +27,8 @@ import java.awt.Canvas;
 public abstract class SimulationFrame extends JFrame {
 	final double NANO_TO_BASE = 1.0e9;
 
-	protected final World<SimulationBody> world;
+		protected final World<Body> world;
 	protected final Canvas canvas;
-
-	private final double scale = 3;
 
 	private boolean stopped;
 	private long stepNumber;
@@ -214,13 +215,15 @@ public abstract class SimulationFrame extends JFrame {
 		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
 		for (int i = 0; i < this.world.getBodyCount(); i++) {
-			SimulationBody body = this.world.getBody(i);
-			this.render(g, body);
+			Body body = this.world.getBody(i);
+			if (body instanceof Particle) {
+			this.render(g, (Particle) body);
+			}
 		}
 	}
 
-	private void render(Graphics2D g, SimulationBody body) {
-		body.render(g, this.scale);
+	private void render(Graphics2D g, Particle body) {
+		body.render(g, cameraScale);
 	}
 
 	private void handleEvents() {
