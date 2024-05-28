@@ -35,13 +35,13 @@ public class SimulationModel {
         this.clear();
 
         addParticles(
-                0, sp.lspa,
-                sp.lsps, sp.lspm, sp.lspse
+                0, sp.lspa(),
+                sp.lsps(), sp.lspm(), sp.lspse()
         );
 
         addParticles(
-                1, sp.rspa,
-                sp.rsps, sp.rspm, sp.rspse
+                1, sp.rspa(),
+                sp.rsps(), sp.rspm(), sp.rspse()
         );
     }
 
