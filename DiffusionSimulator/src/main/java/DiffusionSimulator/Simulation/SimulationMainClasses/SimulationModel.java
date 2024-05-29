@@ -22,6 +22,8 @@ import java.util.HashSet;
 public class SimulationModel {
     private final World<Body> world;
 
+    private SimulationParameters simulationParameters;
+
     private final HashSet<Particle> leftSideParticles = new HashSet<>();
     private final HashSet<Particle> rightSideParticles = new HashSet<>();
 
@@ -29,19 +31,19 @@ public class SimulationModel {
         this.world = world;
     }
 
-    public void updateObjects(SimulationParameters sp) {
+    public void updateObjects() {
         this.clear();
 
         this.world.addBody(new Walls());
 
         addParticles(
-                0, sp.lspa(),
-                sp.lsps(), sp.lspm(), sp.lspse()
+                0, simulationParameters.lspa(),
+                simulationParameters.lsps(), simulationParameters.lspm(), simulationParameters.lspse()
         );
 
         addParticles(
-                1, sp.rspa(),
-                sp.rsps(), sp.rspm(), sp.rspse()
+                1, simulationParameters.rspa(),
+                simulationParameters.rsps(), simulationParameters.rspm(), simulationParameters.rspse()
         );
     }
 
@@ -51,6 +53,14 @@ public class SimulationModel {
 
     public HashSet<Particle> getRightSideParticles() {
         return this.rightSideParticles;
+    }
+
+    public void setSimulationParameters(SimulationParameters sp) {
+        this.simulationParameters = sp;
+    }
+
+    public SimulationParameters getSimulationParameters() {
+        return this.simulationParameters;
     }
 
     private void clear() {
