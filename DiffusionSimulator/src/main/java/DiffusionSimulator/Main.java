@@ -1,11 +1,7 @@
 package DiffusionSimulator;
 
-import org.dyn4j.*;
 import java.awt.*;
-import javax.swing.*;
 import java.util.*;
-
-import DiffusionSimulator.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -20,11 +16,8 @@ public class Main {
             input.add(new Particle(m.nextDouble()*1.0, vx.nextDouble()*10.0, vy.nextDouble()*10.0));
         }
 
-        var a = new PlotDataModel(input, 700, 500);
-        var b = a.getEnergyMap();
-
 		EventQueue.invokeLater(() -> {			
-			new PlotFrame("Particle Energy Plot",input);			
+			new PlotFrame("Particle Energy Plot",700,500,input);			
 		});		
             
 

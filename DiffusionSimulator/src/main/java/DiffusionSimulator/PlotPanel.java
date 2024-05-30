@@ -1,29 +1,29 @@
 package DiffusionSimulator;
 
 import java.awt.*;
-import java.awt.geom.*; 
 import java.util.*;
 import javax.swing.*;
 
 public class PlotPanel extends JPanel {
 
-    private final int plotWidth = 700;
-    private final int plotHeight = 500;
+    private final int plotWidth;
+    private final int plotHeight;
     private final int plotMargin =  0; 
     private final Color plotColor = Color.RED;
 
     private PlotDataModel model;
 
     public ArrayList<Point> plotPoints;
-    private int numberOfPoints;
 
-    public PlotPanel(ArrayList<Particle> inputData) {   
-        super();        
-        model = new PlotDataModel(inputData, plotWidth, plotHeight);
+    public PlotPanel(PlotDataModel model) {   
+        super();  
+
+        this.model = model;
+        plotWidth = model.getXScale();
+        plotHeight = model.getYScale();
+
         setPreferredSize(new Dimension(plotWidth+plotMargin, plotHeight+plotMargin));       
         setBackground(Color.GRAY);
-
-        numberOfPoints = model.getNumberOfParticles();
 
         plotPoints = new ArrayList<Point>();
 
@@ -49,9 +49,13 @@ public class PlotPanel extends JPanel {
             g2d.drawLine(lastPoint.x,lastPoint.y, signlePoint.x, signlePoint.y);
             lastPoint.setLocation(signlePoint.x, signlePoint.y);
         }
-
+        
         g2d.dispose();
     }  
+
+    public PlotDataModel getModel() {
+        return model;
+    }
 }
 
 class PointCompare implements Comparator<Point> {

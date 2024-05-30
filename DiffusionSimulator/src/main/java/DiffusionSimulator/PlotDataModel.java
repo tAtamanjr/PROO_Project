@@ -1,8 +1,6 @@
 package DiffusionSimulator;
 
-import java.awt.*;
 import java.util.*;
-import javax.swing.*;
 
 public class PlotDataModel implements Runnable {
 
@@ -47,6 +45,14 @@ public class PlotDataModel implements Runnable {
 
     public LinkedHashMap<Integer,Integer> getEnergyMap() {
         return energyHistogram;
+    }
+
+    public int getXScale() {
+        return xScalePoints;
+    }
+
+    public int getYScale() {
+        return yScalePoints;
     }
 
     private void calculateData() {

@@ -1,32 +1,33 @@
 package DiffusionSimulator;
 
 import java.awt.*;
-import java.awt.geom.*; 
 import java.util.*;
 import javax.swing.*;
 
 public class PlotFrame extends JFrame {
     
+    private PlotDataModel model;
     private PlotPanel plotPanel;
 
-    public PlotFrame(String title, ArrayList<Particle> inputData) {
+    public PlotFrame(String title, int plotXSize, int plotYSize, ArrayList<Particle> inputData) {
         super(title);
 
-        plotPanel = new PlotPanel(inputData);
+        model = new PlotDataModel(inputData, plotXSize, plotYSize);
+        plotPanel = new PlotPanel(model);
 
-        JPanel xLabel = new JPanel();
-        JPanel yLabel = new JPanel();
-        JPanel titleLabel = new JPanel();
 
+        var plotTitle = new JLabel("Particle energy statistics plot", SwingConstants.CENTER);
+        plotTitle.setFont(new Font("Verdana",1,20));
+        add(plotTitle, BorderLayout.NORTH);
+
+        add(new PlotYLabel(model), BorderLayout.WEST);
+        add(new PlotXLabel(model), BorderLayout.SOUTH);
         add(plotPanel, BorderLayout.CENTER);
+        
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         pack();
         setResizable(false);
         setLocationRelativeTo(null);
         setVisible(true);
-    }
-
-    public ArrayList<Point> getP() {
-        return plotPanel.plotPoints;
     }
 }
