@@ -15,8 +15,7 @@ public class PlotFrame extends JFrame {
         model = new PlotDataModel(inputData, plotXSize, plotYSize);
         plotPanel = new PlotPanel(model);
 
-
-        var plotTitle = new JLabel("Particle energy statistics plot", SwingConstants.CENTER);
+        var plotTitle = new JLabel("Particle energy statistic plot", SwingConstants.CENTER);
         plotTitle.setFont(new Font("Verdana",1,20));
         add(plotTitle, BorderLayout.NORTH);
 

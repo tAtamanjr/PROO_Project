@@ -8,7 +8,7 @@ public class Main {
 
         ArrayList<Particle> input = new ArrayList<Particle>();
 
-        for (int i = 0; i < 100; i++) {
+        for (int i = 0; i < 2000; i++) {
             Random m = new Random();
             Random vx = new Random();
             Random vy = new Random();
@@ -17,7 +17,7 @@ public class Main {
         }
 
 		EventQueue.invokeLater(() -> {			
-			new PlotFrame("Particle Energy Plot",700,500,input);			
+			new PlotFrame("Particle Energy Plot",700,500, input);			
 		});		
             
 
