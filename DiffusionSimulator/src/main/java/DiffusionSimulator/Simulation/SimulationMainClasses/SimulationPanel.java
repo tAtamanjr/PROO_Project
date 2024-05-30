@@ -4,12 +4,9 @@ import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.set
 import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.NANO_TO_BASE;
 
 import static java.awt.Color.WHITE;
-import static java.lang.Thread.sleep;
 import static org.dyn4j.world.World.ZERO_GRAVITY;
 
 import DiffusionSimulator.Simulation.SimulationObjects.Particle;
-import DiffusionSimulator.SimulationClasses.Other.Input.BooleanStateKeyboardInputHandler;
-import DiffusionSimulator.SimulationClasses.Other.Input.ToggleStateKeyboardInputHandler;
 import org.dyn4j.dynamics.Body;
 
 import org.dyn4j.world.World;
@@ -17,7 +14,6 @@ import org.dyn4j.world.World;
 import javax.swing.*;
 
 import java.awt.*;
-import java.awt.event.KeyEvent;
 import java.awt.geom.AffineTransform;
 import java.awt.image.BufferStrategy;
 
@@ -26,14 +22,11 @@ public class SimulationPanel extends JPanel {
     private final World<Body> world;
     private final Canvas canvas;
 
-    private boolean stopped;
-    private long stepNumber;
-    private long last;
+    private boolean resetter = false;
+    private boolean stopper = false;
+    private boolean stepper = false;
 
-    private final BooleanStateKeyboardInputHandler reset;
-    private final ToggleStateKeyboardInputHandler printStepNumber;
-    private final ToggleStateKeyboardInputHandler paused;
-    private final ToggleStateKeyboardInputHandler step;
+    private long last;
 
     public SimulationPanel(SimulationModel model, World<Body> world) {
         this.model = model;
@@ -46,33 +39,10 @@ public class SimulationPanel extends JPanel {
 
         this.add(this.canvas);
         this.canvas.requestFocus();
-
-        this.printStepNumber = new ToggleStateKeyboardInputHandler(this.canvas, KeyEvent.VK_1);
-        this.reset = new BooleanStateKeyboardInputHandler(this.canvas, KeyEvent.VK_R);
-        this.paused = new ToggleStateKeyboardInputHandler(this.canvas, KeyEvent.VK_SPACE);
-        this.step = new ToggleStateKeyboardInputHandler(this.canvas, KeyEvent.VK_ENTER);
-
-        this.printStepNumber.install();
-        this.paused.install();
-        this.reset.install();
-        this.step.install();
-
-        this.step.setDependentBehaviorsAdditive(true);
-        this.step.getDependentBehaviors().add(this.paused);
-
-    }
-
-    public void stop() {
-        this.stopped = true;
-    }
-
-    public boolean isStopped() {
-        return this.stopped;
     }
 
     public void reset() {
         this.last = System.nanoTime();
-        this.stepNumber = 0;
         this.world.removeAllBodiesAndJoints();
         this.world.removeAllListeners();
         this.model.updateObjects();
@@ -81,8 +51,7 @@ public class SimulationPanel extends JPanel {
     public void run() {
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException |
-                 UnsupportedLookAndFeelException e) {
+        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | UnsupportedLookAndFeelException e) {
             e.printStackTrace();
         }
         this.setVisible(true);
@@ -98,14 +67,13 @@ public class SimulationPanel extends JPanel {
         this.canvas.createBufferStrategy(2);
 
         Thread thread = new Thread(() -> {
-            while (!this.stopped) {
+            while (true) {
                 gameLoop();
                 try {
-                    sleep(5);
+                    Thread.sleep(5);
                 } catch (InterruptedException ignored) {}
             }
         });
-
         thread.setDaemon(true);
         thread.start();
     }
@@ -126,14 +94,11 @@ public class SimulationPanel extends JPanel {
         this.render(g);
         g.setTransform(tx);
 
-        if (!this.paused.isActive()) {
-            if (this.world.update(elapsedTime)) {
-                this.stepNumber++;
-            }
-        } else if (this.step.isActive()) {
+        if (!this.stopper) {
+            this.world.update(elapsedTime);
+        } else if (this.stepper) {
+            this.stepper = false;
             this.world.step(1);
-            this.stepNumber++;
-            this.step.setActive(false);
         }
 
         this.handleEvents();
@@ -182,13 +147,25 @@ public class SimulationPanel extends JPanel {
     }
 
     private void handleEvents() {
-        if (this.printStepNumber.isActive()) {
-            this.printStepNumber.setActive(false);
-            System.out.println("Step №" + this.stepNumber);
-        }
-        if (this.reset.isActiveButNotHandled()) {
-            this.reset.setHasBeenHandled(true);
+        if (this.resetter) {
+            this.resetter = false;
             this.reset();
         }
+    }
+
+    public void activateResetter() {
+        this.resetter = true;
+    }
+
+    public void stop() {
+        this.stopper = true;
+    }
+
+    public void resume() {
+        this.stopper = false;
+    }
+
+    public void makeStep() {
+        this.stepper = true;
     }
 }
