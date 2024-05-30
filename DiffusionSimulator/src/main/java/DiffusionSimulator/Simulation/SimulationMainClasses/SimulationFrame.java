@@ -6,8 +6,9 @@ import DiffusionSimulator.Simulation.ParametersPanels.RightParametersPanel;
 import org.dyn4j.dynamics.Body;
 import org.dyn4j.world.World;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.JFrame;
+
+import java.awt.BorderLayout;
 
 
 public class SimulationFrame  extends JFrame {
@@ -17,7 +18,6 @@ public class SimulationFrame  extends JFrame {
 
     private final SimulationModel model;
     private final SimulationPanel panel;
-    private final World<Body> world;
 
     private final LeftParametersPanel leftParametersPanel;
     private final RightParametersPanel rightParametersPanel;
@@ -28,7 +28,7 @@ public class SimulationFrame  extends JFrame {
         this.setLayout(new BorderLayout());
         this.setResizable(false);
 
-        this.world = new World<>();
+        World<Body> world = new World<>();
         this.model = new SimulationModel(world);
         this.panel = new SimulationPanel(model, world);
 

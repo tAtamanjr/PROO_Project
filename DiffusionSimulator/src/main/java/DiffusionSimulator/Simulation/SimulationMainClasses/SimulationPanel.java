@@ -11,11 +11,19 @@ import org.dyn4j.dynamics.Body;
 
 import org.dyn4j.world.World;
 
-import javax.swing.*;
+import javax.swing.UnsupportedLookAndFeelException;
+import javax.swing.UIManager;
+import javax.swing.JPanel;
 
-import java.awt.*;
-import java.awt.geom.AffineTransform;
 import java.awt.image.BufferStrategy;
+
+import java.awt.geom.AffineTransform;
+
+import java.awt.RenderingHints;
+import java.awt.Graphics2D;
+import java.awt.Dimension;
+import java.awt.Toolkit;
+import java.awt.Canvas;
 
 public class SimulationPanel extends JPanel {
     private final SimulationModel model;

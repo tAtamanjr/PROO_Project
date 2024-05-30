@@ -37,30 +37,25 @@ public class SimulationModel {
         this.world.addBody(new Walls());
 
         addParticles(
-                0, simulationParameters.lspa(),
-                simulationParameters.lsps(), simulationParameters.lspm(), simulationParameters.lspse()
+                0, simulationParameters.leftAmount(),
+                simulationParameters.leftSize(), simulationParameters.leftMass(), simulationParameters.leftSpeed()
         );
 
         addParticles(
-                1, simulationParameters.rspa(),
-                simulationParameters.rsps(), simulationParameters.rspm(), simulationParameters.rspse()
+                1, simulationParameters.rightAmount(),
+                simulationParameters.rightSize(), simulationParameters.rightMass(), simulationParameters.rightSpeed()
         );
     }
 
-    public HashSet<Particle> getLeftSideParticles() {
-        return this.leftSideParticles;
-    }
-
-    public HashSet<Particle> getRightSideParticles() {
-        return this.rightSideParticles;
+    public HashSet<Particle> getParticles() {
+        HashSet<Particle> particles = new HashSet<>();
+        particles.addAll(leftSideParticles);
+        particles.addAll(rightSideParticles);
+        return particles;
     }
 
     public void setSimulationParameters(SimulationParameters sp) {
         this.simulationParameters = sp;
-    }
-
-    public SimulationParameters getSimulationParameters() {
-        return this.simulationParameters;
     }
 
     private void clear() {

@@ -5,8 +5,11 @@ import static java.awt.Color.RED;
 
 import org.dyn4j.geometry.Vector2;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.JComponent;
+
+import java.awt.Dimension;
+import java.awt.Component;
+import java.awt.Color;
 
 
 public class UsefulParametersAndMethods {

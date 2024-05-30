@@ -2,8 +2,10 @@ package DiffusionSimulator.Simulation.ParametersPanels;
 
 import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationFrame;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.JButton;
+import javax.swing.JPanel;
+
+import java.awt.BorderLayout;
 
 
 public class RightParametersPanel extends JPanel {
