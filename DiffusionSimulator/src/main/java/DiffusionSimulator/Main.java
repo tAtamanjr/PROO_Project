@@ -2,24 +2,31 @@ package DiffusionSimulator;
 
 import org.dyn4j.*;
 import java.awt.*;
-import java.util.ArrayList;
+import javax.swing.*;
+import java.util.*;
 
 import DiffusionSimulator.*;
 
 public class Main {
     public static void main(String[] args) {
-        Particle p1 = new Particle(2.2, 3.5, 10);
-        Particle p2 = new Particle(6, 3.5, 780);
-        Particle p3 = new Particle(12.5, 3.78, 20.1);
+
         ArrayList<Particle> input = new ArrayList<Particle>();
-        input.add(p1);
-        input.add(p2);
-        input.add(p3);
-        Plotter wykres = new Plotter(200);
-        wykres.calculateData(input);
-        var e = new ArrayList<>(wykres.getEnergyData());
-        for (Double energy : e) {
-            System.out.println(energy);
-        }  
+
+        for (int i = 0; i < 100; i++) {
+            Random m = new Random();
+            Random vx = new Random();
+            Random vy = new Random();
+
+            input.add(new Particle(m.nextDouble()*1.0, vx.nextDouble()*10.0, vy.nextDouble()*10.0));
+        }
+
+        var a = new PlotDataModel(input, 700, 500);
+        var b = a.getEnergyMap();
+
+		EventQueue.invokeLater(() -> {			
+			new PlotFrame("Particle Energy Plot",input);			
+		});		
+            
+
     }
 }
