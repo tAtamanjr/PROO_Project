@@ -31,17 +31,22 @@ public class PlotFrame extends JFrame {
 
         saveButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent evt) {
-                try {
-                    Container contentPane = getContentPane();
-                    BufferedImage image = new BufferedImage(contentPane.getWidth(), contentPane.getHeight(), BufferedImage.TYPE_INT_RGB);
-                    Graphics2D g2d = image.createGraphics();
-                    contentPane.printAll(g2d);
-                    g2d.dispose();
-                    ImageIO.write(image, "png", new File("Energy_Plot.png"));
-                } 
-                catch (IOException ex) {
-                    JOptionPane.showMessageDialog(new JFrame(), "Image couldn't be saved!");
-                } 
+                new Thread(new Runnable() {
+                    public void run() {
+                        try {
+                            Container contentPane = getContentPane();
+                            BufferedImage image = new BufferedImage(contentPane.getWidth(), contentPane.getHeight(), BufferedImage.TYPE_INT_RGB);
+                            Graphics2D g2d = image.createGraphics();
+                            contentPane.printAll(g2d);
+                            g2d.dispose();
+                            ImageIO.write(image, "png", new File("Energy_Plot.png"));
+                        } 
+                        catch (IOException ex) {
+                            JOptionPane.showMessageDialog(new JFrame(), "Image couldn't be saved!");
+                        } 
+                    }
+                }).start();
+
             }
         });
 
