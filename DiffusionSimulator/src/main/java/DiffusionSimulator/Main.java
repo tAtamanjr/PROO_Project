@@ -8,7 +8,7 @@ public class Main {
 
         ArrayList<Particle> input = new ArrayList<Particle>();
 
-        for (int i = 0; i < 2000; i++) {
+        for (int i = 0; i < 20000; i++) {
             Random m = new Random();
             Random vx = new Random();
             Random vy = new Random();

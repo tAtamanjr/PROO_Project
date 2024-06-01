@@ -27,8 +27,8 @@ public class PlotPanel extends JPanel {
 
         plotPoints = new ArrayList<Point>();
 
-        for (Integer energyPoint : model.getEnergyMap().keySet()) {
-            Point newPoint = new Point(energyPoint, plotHeight - model.getEnergyMap().get(energyPoint));
+        for (Integer energyPoint : this.model.getEnergyMap().keySet()) {
+            Point newPoint = new Point(energyPoint, plotHeight - this.model.getEnergyMap().get(energyPoint));
             plotPoints.add(newPoint);   
         }  
 
@@ -49,13 +49,9 @@ public class PlotPanel extends JPanel {
             g2d.drawLine(lastPoint.x,lastPoint.y, signlePoint.x, signlePoint.y);
             lastPoint.setLocation(signlePoint.x, signlePoint.y);
         }
-        
+
         g2d.dispose();
     }  
-
-    public PlotDataModel getModel() {
-        return model;
-    }
 }
 
 class PointCompare implements Comparator<Point> {

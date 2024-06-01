@@ -43,7 +43,7 @@ public class PlotXLabel extends JPanel {
         g2d.drawLine(xLabelMargin, 0, xLabelWidth+xLabelMargin, 0);
 
         g2d.setFont(new Font("Verdana",1,20));
-        g2d.drawString("Energy[%] Emax =" + (float)model.getMaxEnergy(), xLabelWidth/2, xLabelHeight-5);
+        g2d.drawString("Energy[%] Emax =" + (float)model.getMaxEnergy() + " J", xLabelWidth/2, xLabelHeight-5);
 
         g2d.dispose();
 
