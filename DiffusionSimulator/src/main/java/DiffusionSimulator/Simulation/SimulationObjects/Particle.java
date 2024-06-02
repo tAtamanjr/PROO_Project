@@ -20,17 +20,22 @@ public class Particle extends Body {
     private final Color color;
     private final double mass;
 
-    public Particle(Color color, BodyFixture fixture, double mass, double speed) {
+    public Particle(Color color, BodyFixture fixture, double mass, double speed, int side) {
         this.color = color;
 
         this.addFixture(fixture);
 
-        this.translate(
-                Math.random() * (fieldSize - fixture.getShape().getRadius() * 2)
-                        - (fieldSize - fixture.getShape().getRadius()) / 2,
-                Math.random() * (fieldSize - fixture.getShape().getRadius() * 2)
-                        - (fieldSize - fixture.getShape().getRadius()) / 2);
-
+        if (side == 0) {
+            this.translate(
+                    -Math.random() * (fieldSize - fixture.getShape().getRadius()) / 2,
+                    Math.random() * (fieldSize - fixture.getShape().getRadius() * 2)
+                            - (fieldSize - fixture.getShape().getRadius()) / 2);
+        } else {
+            this.translate(
+                    Math.random() * (fieldSize - fixture.getShape().getRadius()) / 2,
+                    Math.random() * (fieldSize - fixture.getShape().getRadius() * 2)
+                            - (fieldSize - fixture.getShape().getRadius()) / 2);
+        }
         this.mass = mass;
         this.setMass(new Mass(this.getFixtures().getFirst().getShape().getCenter(), this.mass, 1));
 
