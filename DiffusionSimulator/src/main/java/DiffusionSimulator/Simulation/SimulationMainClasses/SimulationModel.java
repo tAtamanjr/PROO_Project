@@ -66,6 +66,10 @@ public class SimulationModel {
     private BodyFixture getFixture(double size) {
         BodyFixture fixture = new BodyFixture(Geometry.createCircle(size / 2));
         fixture.setFilter(new CategoryFilter(2, Long.MAX_VALUE));
+        fixture.setRestitutionVelocity(0.001);
+        fixture.setDensity(217.97925);
+        fixture.setFriction(0.08);
+        fixture.setRestitution(0.9);
 
         return fixture;
     }
