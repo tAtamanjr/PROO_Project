@@ -7,7 +7,9 @@ import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-import java.awt.BorderLayout;
+import java.awt.*;
+
+import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.setComponentSize;
 
 
 public class RightParametersPanel extends JPanel {
@@ -24,6 +26,7 @@ public class RightParametersPanel extends JPanel {
         JButton graphButton = new JButton("Plot Energy Statistic");
         graphButton.setEnabled(false);
         JButton startButton = new JButton("Start");
+        setComponentSize(startButton, new Dimension(150, 50));
 
         graphButton.addActionListener(e -> {
              new PlotFrame("Diffusion Simulator Particle Energy Statistic Plot", 700, 500, model.getParticles());
@@ -40,8 +43,12 @@ public class RightParametersPanel extends JPanel {
            }
         });
 
-        this.add(graphButton, BorderLayout.CENTER);
-        this.add(startButton, BorderLayout.SOUTH);
+        JPanel panel = new JPanel();
+        panel.setLayout(new BorderLayout());
+        panel.add(graphButton, BorderLayout.NORTH);
+        panel.add(startButton, BorderLayout.SOUTH);
+
+        this.add(panel, BorderLayout.SOUTH);
     }
 
     public double[] getParameters() {
