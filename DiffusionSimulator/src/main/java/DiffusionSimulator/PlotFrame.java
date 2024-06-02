@@ -64,7 +64,6 @@ public class PlotFrame extends JFrame {
         add(new PlotXLabel(model), BorderLayout.SOUTH);
         add(new PlotYLabel(model), BorderLayout.WEST);
         
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         pack();
         setResizable(false);
         setLocationRelativeTo(null);
