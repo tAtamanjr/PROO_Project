@@ -13,7 +13,7 @@ import java.awt.BorderLayout;
 
 public class SimulationFrame  extends JFrame {
     public static void main(String[] args) {
-        SimulationFrame frame = new SimulationFrame();
+        new SimulationFrame();
     }
 
     private final SimulationModel model;

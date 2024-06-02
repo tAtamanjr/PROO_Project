@@ -15,8 +15,7 @@ import java.awt.Color;
 public class UsefulParametersAndMethods {
     public static final Color colorForLeftSideParticles = GREEN;
     public static final Color colorForRightSideParticles = RED;
-    public static final double fieldSize = 200;
-    public static final double cameraScale = 3;
+    public static final double fieldSize = 600;
     public static final double NANO_TO_BASE = 1.0e9;
 
     public static  Vector2 getVelocityForParticle(double speed) {

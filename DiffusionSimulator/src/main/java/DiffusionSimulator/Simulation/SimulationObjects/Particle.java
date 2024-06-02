@@ -18,6 +18,7 @@ import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.*;
 
 public class Particle extends Body {
     private final Color color;
+    private final double mass;
 
     public Particle(Color color, BodyFixture fixture, double mass, double speed) {
         this.color = color;
@@ -30,9 +31,18 @@ public class Particle extends Body {
                 Math.random() * (fieldSize - fixture.getShape().getRadius() * 2)
                         - (fieldSize - fixture.getShape().getRadius()) / 2);
 
-        this.setMass(new Mass(this.getFixtures().getFirst().getShape().getCenter(), mass, 1));
+        this.mass = mass;
+        this.setMass(new Mass(this.getFixtures().getFirst().getShape().getCenter(), this.mass, 1));
 
         this.setLinearVelocity(getVelocityForParticle(speed));
+    }
+
+    public double mass() {
+        return this.mass;
+    }
+
+    public Vector2 velocity(double speed) {
+        return this.getLinearVelocity();
     }
 
     public void render(Graphics2D g) {
@@ -40,7 +50,7 @@ public class Particle extends Body {
 
         AffineTransform lt = new AffineTransform();
 
-        lt.translate(this.transform.getTranslationX() * cameraScale, this.transform.getTranslationY() * cameraScale);
+        lt.translate(this.transform.getTranslationX(), this.transform.getTranslationY());
         lt.rotate(this.transform.getRotationAngle());
         g.transform(lt);
 
@@ -53,19 +63,19 @@ public class Particle extends Body {
     private void renderFixture(Graphics2D g, BodyFixture fixture) {
         Circle circle = (Circle) fixture.getShape();
         double radius = circle.getRadius();
-        double radius2 = radius * 2 * cameraScale;
+        double radius2 = radius * 2;
         Vector2 center = circle.getCenter();
 
         Ellipse2D.Double c = new Ellipse2D.Double(
-                (center.x - radius) * cameraScale, (center.y - radius) * cameraScale,
+                (center.x - radius), (center.y - radius),
                 radius2, radius2
         );
         g.setColor(this.color);
         g.fill(c);
 
         Line2D.Double line = new Line2D.Double(
-                center.x * cameraScale, center.y * cameraScale,
-                (center.x + radius) * cameraScale, center.y * cameraScale);
+                center.x, center.y,
+                (center.x + radius), center.y);
         g.draw(line);
     }
 }
