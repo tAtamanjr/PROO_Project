@@ -12,23 +12,21 @@ import java.awt.BorderLayout;
 
 public class RightParametersPanel extends JPanel {
     private final SimulationFrame view;
-    private final SimulationModel model;
     private final ParameterPanel parameterPanel;
 
     public RightParametersPanel(SimulationFrame view, SimulationModel model) {
         this.view = view;
-        this.model = model;
         this.parameterPanel = new ParameterPanel();
 
         this.setLayout(new BorderLayout());
         this.add(this.parameterPanel, BorderLayout.NORTH);
 
-        JButton graphButton = new JButton("ShowGraph");
+        JButton graphButton = new JButton("Plot Energy Statistic");
         graphButton.setEnabled(false);
         JButton startButton = new JButton("Start");
 
         graphButton.addActionListener(e -> {
-            new PlotFrame("Simulation Graph", 700, 500, model.getParticles());
+             new PlotFrame("Diffusion Simulator Particle Energy Statistic Plot", 700, 500, model.getParticles());
         });
 
         startButton.addActionListener(e -> {
