@@ -12,10 +12,6 @@ import java.awt.BorderLayout;
 
 
 public class SimulationFrame  extends JFrame {
-    public static void main(String[] args) {
-        new SimulationFrame();
-    }
-
     private final SimulationModel model;
     private final SimulationPanel panel;
 
@@ -33,7 +29,7 @@ public class SimulationFrame  extends JFrame {
         this.panel = new SimulationPanel(model, world);
 
         this.leftParametersPanel = new LeftParametersPanel(this);
-        this.rightParametersPanel = new RightParametersPanel(this);
+        this.rightParametersPanel = new RightParametersPanel(this, this.model);
 
         this.add(this.leftParametersPanel, BorderLayout.WEST);
         this.add(this.panel, BorderLayout.CENTER);
@@ -42,6 +38,10 @@ public class SimulationFrame  extends JFrame {
         this.pack();
 
         this.setVisible(true);
+    }
+
+    public SimulationModel getModel() {
+        return this.model;
     }
 
     public void stop() {

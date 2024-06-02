@@ -1,5 +1,7 @@
 package DiffusionSimulator;
 
+import DiffusionSimulator.Simulation.SimulationObjects.Particle;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -12,11 +14,10 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 
 public class PlotFrame extends JFrame {
-    
     private PlotDataModel model;
     private PlotPanel plotPanel;
 
-    public PlotFrame(String title, int plotXSize, int plotYSize, ArrayList<Particle> inputData) {
+    public PlotFrame(String title, int plotXSize, int plotYSize, HashSet<Particle> inputData) {
         super(title);
 
         model = new PlotDataModel(inputData, plotXSize, plotYSize);

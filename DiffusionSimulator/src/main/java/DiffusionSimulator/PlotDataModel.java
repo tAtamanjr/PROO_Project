@@ -1,5 +1,8 @@
 package DiffusionSimulator;
 
+import DiffusionSimulator.Simulation.SimulationObjects.Particle;
+import org.dyn4j.geometry.Vector2;
+
 import java.util.*;
 
 public class PlotDataModel {
@@ -14,7 +17,7 @@ public class PlotDataModel {
     private int xScalePoints = 10;
     private int yScalePoints = 10;
 
-    public PlotDataModel(ArrayList<Particle> inputData, int xScalePoints, int yScalePoints) {
+    public PlotDataModel(HashSet<Particle> inputData, int xScalePoints, int yScalePoints) {
 
         energyData = new ArrayList<>();
 
@@ -23,8 +26,8 @@ public class PlotDataModel {
         this.xScalePoints = xScalePoints;
         this.yScalePoints = yScalePoints;
 
-        inputData.forEach(particle -> energyData.add((particle.mass * (Math.pow(particle.velocity.get(0), 2) + Math.pow(particle.velocity.get(1), 2)))/2));
-        
+        inputData.forEach(particle -> energyData.add((particle.mass() * (Math.pow(particle.velocity().x, 2) + Math.pow(particle.velocity().y, 2)))/2));
+
         maxEnergy = Collections.max(energyData);
 
         numberOfParticles = inputData.size();

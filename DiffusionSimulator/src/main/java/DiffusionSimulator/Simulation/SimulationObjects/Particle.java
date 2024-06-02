@@ -41,7 +41,7 @@ public class Particle extends Body {
         return this.mass;
     }
 
-    public Vector2 velocity(double speed) {
+    public Vector2 velocity() {
         return this.getLinearVelocity();
     }
 
