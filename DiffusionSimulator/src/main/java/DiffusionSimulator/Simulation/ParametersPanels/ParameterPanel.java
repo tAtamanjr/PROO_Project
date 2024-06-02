@@ -18,29 +18,29 @@ public class ParameterPanel extends JPanel {
 
     public ParameterPanel() {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        JPanel countPanel = countPanel();
+        JPanel amountPanel = amountPanel();
         JPanel sizePanel = sizePanel();
         JPanel massPanel = massPanel();
         JPanel speedPanel = speedPanel();
 
-        this.add(countPanel);
+        this.add(amountPanel);
         this.add(sizePanel);
         this.add(massPanel);
         this.add(speedPanel);
     }
 
-    private JPanel countPanel() {
+    private JPanel amountPanel() {
         JPanel panel = new JPanel();
         setComponentSize(panel, new Dimension(150, 100));
         panel.setLayout(new BorderLayout());
 
-        JLabel label = new JLabel("Amount: 100");
+        JLabel label = new JLabel("Amount: 500");
         setComponentSize(label, new Dimension(150, 20));
 
-        this.amount = new JSlider(25, 175, 100);
+        this.amount = new JSlider(100, 1000, 500);
         setComponentSize(this.amount, new Dimension(150, 40));
-        this.amount.setMinorTickSpacing(25);
-        this.amount.setMajorTickSpacing(75);
+        this.amount.setMinorTickSpacing(100);
+        this.amount.setMajorTickSpacing(300);
         this.amount.setPaintLabels(true);
         this.amount.setPaintTicks(true);
         this.amount.addChangeListener((e) -> {
@@ -62,13 +62,13 @@ public class ParameterPanel extends JPanel {
         setComponentSize(panel, new Dimension(150, 100));
         panel.setLayout(new BorderLayout());
 
-        JLabel label = new JLabel("Size: 25");
+        JLabel label = new JLabel("Size: 3");
         setComponentSize(label, new Dimension(150, 20));
 
-        this.size = new JSlider(10, 50, 25);
+        this.size = new JSlider(1, 10, 3);
         setComponentSize(this.size, new Dimension(150, 40));
-        this.size.setMinorTickSpacing(10);
-        this.size.setMajorTickSpacing(20);
+        this.size.setMinorTickSpacing(1);
+        this.size.setMajorTickSpacing(3);
         this.size.setPaintLabels(true);
         this.size.setPaintTicks(true);
         this.size.addChangeListener((e) -> {
@@ -90,13 +90,13 @@ public class ParameterPanel extends JPanel {
         setComponentSize(panel, new Dimension(150, 100));
         panel.setLayout(new BorderLayout());
 
-        JLabel label = new JLabel("Mass: 5");
+        JLabel label = new JLabel("Mass: 20");
         setComponentSize(label, new Dimension(150, 20));
 
-        this.mass = new JSlider(1, 10, 5);
+        this.mass = new JSlider(10, 30, 20);
         setComponentSize(this.mass, new Dimension(150, 40));
-        this.mass.setMinorTickSpacing(1);
-        this.mass.setMajorTickSpacing(3);
+        this.mass.setMinorTickSpacing(5);
+        this.mass.setMajorTickSpacing(10);
         this.mass.setPaintLabels(true);
         this.mass.setPaintTicks(true);
         this.mass.addChangeListener((e) -> {
@@ -118,13 +118,13 @@ public class ParameterPanel extends JPanel {
         setComponentSize(panel, new Dimension(150, 100));
         panel.setLayout(new BorderLayout());
 
-        JLabel label = new JLabel("Speed: 100");
+        JLabel label = new JLabel("Speed: 550");
         setComponentSize(label, new Dimension(150, 20));
 
-        this.speed = new JSlider(50, 250, 100);
+        this.speed = new JSlider(100, 1000, 550);
         setComponentSize(this.speed, new Dimension(150, 40));
-        this.speed.setMinorTickSpacing(50);
-        this.speed.setMajorTickSpacing(100);
+        this.speed.setMinorTickSpacing(100);
+        this.speed.setMajorTickSpacing(300);
         this.speed.setPaintLabels(true);
         this.speed.setPaintTicks(true);
         this.speed.addChangeListener((e) -> {
@@ -144,7 +144,7 @@ public class ParameterPanel extends JPanel {
     public double[] getParameters() {
         return new double[] {
                 this.amount.getValue(),
-                (double) this.size.getValue() / 10,
+                (double) this.size.getValue(),
                 this.mass.getValue(),
                 this.speed.getValue()};
     }

@@ -15,6 +15,7 @@ import org.dyn4j.dynamics.Body;
 
 import org.dyn4j.geometry.Geometry;
 
+import org.dyn4j.geometry.MassType;
 import org.dyn4j.world.World;
 
 import java.util.HashSet;

@@ -72,10 +72,5 @@ public class Particle extends Body {
         );
         g.setColor(this.color);
         g.fill(c);
-
-        Line2D.Double line = new Line2D.Double(
-                center.x, center.y,
-                (center.x + radius), center.y);
-        g.draw(line);
     }
 }
