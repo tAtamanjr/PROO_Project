@@ -39,10 +39,6 @@ public class RightParametersPanel extends JPanel {
             new VelocityPlotFrame("Diffusion Simulator Particle Velocity Statistic Plot", 700, 500, 50, model);
         });
 
-        speedButton.addActionListener(e -> {
-            new PlotFrame("Diffusion Simulator Particle Energy Statistic Plot", 700, 500, model.getParticles());
-        });
-
         startButton.addActionListener(e -> {
            JButton b = (JButton) e.getSource();
            if (b.getText().equals("Start")) {
