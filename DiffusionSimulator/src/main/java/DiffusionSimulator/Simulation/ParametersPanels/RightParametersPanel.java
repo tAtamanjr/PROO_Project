@@ -23,13 +23,19 @@ public class RightParametersPanel extends JPanel {
         this.setLayout(new BorderLayout());
         this.add(this.parameterPanel, BorderLayout.NORTH);
 
-        JButton graphButton = new JButton("Plot Energy Statistic");
-        graphButton.setEnabled(false);
+        JButton energyButton = new JButton("Plot Energy Statistic");
+        energyButton.setEnabled(false);
+        JButton speedButton = new JButton("Plot Speed Statistic");
+        speedButton.setEnabled(false);
         JButton startButton = new JButton("Start");
         setComponentSize(startButton, new Dimension(150, 50));
 
-        graphButton.addActionListener(e -> {
+        energyButton.addActionListener(e -> {
              new PlotFrame("Diffusion Simulator Particle Energy Statistic Plot", 700, 500, model.getParticles());
+        });
+
+        speedButton.addActionListener(e -> {
+            new PlotFrame("Diffusion Simulator Particle Energy Statistic Plot", 700, 500, model.getParticles());
         });
 
         startButton.addActionListener(e -> {
@@ -37,7 +43,8 @@ public class RightParametersPanel extends JPanel {
            if (b.getText().equals("Start")) {
                b.setText("Reset");
                this.view.run();
-               graphButton.setEnabled(true);
+               energyButton.setEnabled(true);
+               speedButton.setEnabled(true);
            } else {
                this.view.reset();
            }
@@ -45,7 +52,8 @@ public class RightParametersPanel extends JPanel {
 
         JPanel panel = new JPanel();
         panel.setLayout(new BorderLayout());
-        panel.add(graphButton, BorderLayout.NORTH);
+        panel.add(energyButton, BorderLayout.NORTH);
+        panel.add(speedButton, BorderLayout.CENTER);
         panel.add(startButton, BorderLayout.SOUTH);
 
         this.add(panel, BorderLayout.SOUTH);

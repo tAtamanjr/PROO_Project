@@ -34,10 +34,10 @@ public class ParameterPanel extends JPanel {
         setComponentSize(panel, new Dimension(150, 100));
         panel.setLayout(new BorderLayout());
 
-        JLabel label = new JLabel("Amount: 500");
+        JLabel label = new JLabel("Amount: 550");
         setComponentSize(label, new Dimension(150, 20));
 
-        this.amount = new JSlider(100, 1000, 500);
+        this.amount = new JSlider(100, 1000, 550);
         setComponentSize(this.amount, new Dimension(150, 40));
         this.amount.setMinorTickSpacing(100);
         this.amount.setMajorTickSpacing(300);
@@ -62,13 +62,13 @@ public class ParameterPanel extends JPanel {
         setComponentSize(panel, new Dimension(150, 100));
         panel.setLayout(new BorderLayout());
 
-        JLabel label = new JLabel("Size: 3");
+        JLabel label = new JLabel("Size: 6");
         setComponentSize(label, new Dimension(150, 20));
 
-        this.size = new JSlider(1, 10, 3);
+        this.size = new JSlider(2, 10, 6);
         setComponentSize(this.size, new Dimension(150, 40));
         this.size.setMinorTickSpacing(1);
-        this.size.setMajorTickSpacing(3);
+        this.size.setMajorTickSpacing(4);
         this.size.setPaintLabels(true);
         this.size.setPaintTicks(true);
         this.size.addChangeListener((e) -> {
@@ -90,13 +90,13 @@ public class ParameterPanel extends JPanel {
         setComponentSize(panel, new Dimension(150, 100));
         panel.setLayout(new BorderLayout());
 
-        JLabel label = new JLabel("Mass: 20");
+        JLabel label = new JLabel("Mass: 55");
         setComponentSize(label, new Dimension(150, 20));
 
-        this.mass = new JSlider(10, 30, 20);
+        this.mass = new JSlider(10, 100, 55);
         setComponentSize(this.mass, new Dimension(150, 40));
-        this.mass.setMinorTickSpacing(5);
-        this.mass.setMajorTickSpacing(10);
+        this.mass.setMinorTickSpacing(10);
+        this.mass.setMajorTickSpacing(30);
         this.mass.setPaintLabels(true);
         this.mass.setPaintTicks(true);
         this.mass.addChangeListener((e) -> {
