@@ -29,7 +29,7 @@ public class RightParametersPanel extends JPanel {
         setComponentSize(startButton, new Dimension(150, 50));
 
         graphButton.addActionListener(e -> {
-             new PlotFrame("Diffusion Simulator Particle Energy Statistic Plot", 700, 500, model.getParticles());
+             new PlotFrame("Diffusion Simulator Particle Energy Statistic Plot", 900, 500, 50, model);
         });
 
         startButton.addActionListener(e -> {
