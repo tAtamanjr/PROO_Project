@@ -1,6 +1,7 @@
 package DiffusionSimulator.Simulation.ParametersPanels;
 
 import DiffusionSimulator.EnergyPlotFrame;
+import DiffusionSimulator.VelocityPlotFrame;
 import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationFrame;
 import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
 
@@ -23,13 +24,19 @@ public class RightParametersPanel extends JPanel {
         this.setLayout(new BorderLayout());
         this.add(this.parameterPanel, BorderLayout.NORTH);
 
-        JButton graphButton = new JButton("Plot Energy Statistic");
-        graphButton.setEnabled(false);
+        JButton energyButton = new JButton("Plot Energy Statistic");
+        energyButton.setEnabled(false);
+        JButton speedButton = new JButton("Plot Speed Statistic");
+        speedButton.setEnabled(false);
         JButton startButton = new JButton("Start");
         setComponentSize(startButton, new Dimension(150, 50));
 
-        graphButton.addActionListener(e -> {
-             new EnergyPlotFrame("Diffusion Simulator Particle Energy Statistic Plot", 700, 500, 50, model);
+        energyButton.addActionListener(e -> {
+            new EnergyPlotFrame("Diffusion Simulator Particle Velocity Statistic Plot", 700, 500, 50, model);
+        });
+
+        speedButton.addActionListener(e -> {
+            new VelocityPlotFrame("Diffusion Simulator Particle Velocity Statistic Plot", 700, 500, 50, model);
         });
 
         startButton.addActionListener(e -> {
@@ -37,7 +44,8 @@ public class RightParametersPanel extends JPanel {
            if (b.getText().equals("Start")) {
                b.setText("Reset");
                this.view.run();
-               graphButton.setEnabled(true);
+               energyButton.setEnabled(true);
+               speedButton.setEnabled(true);
            } else {
                this.view.reset();
            }
@@ -45,7 +53,8 @@ public class RightParametersPanel extends JPanel {
 
         JPanel panel = new JPanel();
         panel.setLayout(new BorderLayout());
-        panel.add(graphButton, BorderLayout.NORTH);
+        panel.add(energyButton, BorderLayout.NORTH);
+        panel.add(speedButton, BorderLayout.CENTER);
         panel.add(startButton, BorderLayout.SOUTH);
 
         this.add(panel, BorderLayout.SOUTH);
