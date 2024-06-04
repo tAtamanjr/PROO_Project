@@ -11,11 +11,11 @@ public class PlotPanel extends JPanel {
     private final int plotMargin =  0; 
     private final Color plotColor = Color.RED;
 
-    private PlotDataModel model;
+    private PlotData model;
 
     public ArrayList<Point> plotPoints;
 
-    public PlotPanel(PlotDataModel model) {   
+    public PlotPanel(PlotData model) {   
         super();  
 
         this.model = model;
@@ -40,8 +40,8 @@ public class PlotPanel extends JPanel {
 
         plotPoints.clear();
 
-        for (Integer energyPoint : this.model.getEnergyMap().keySet()) {
-            Point newPoint = new Point(energyPoint, plotHeight - this.model.getEnergyMap().get(energyPoint));
+        for (Integer energyPoint : this.model.getPlotPoints().keySet()) {
+            Point newPoint = new Point(energyPoint, plotHeight - this.model.getPlotPoints().get(energyPoint));
             plotPoints.add(newPoint);   
         }  
 

@@ -1,0 +1,139 @@
+package DiffusionSimulator;
+
+import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
+import DiffusionSimulator.Simulation.SimulationObjects.Particle;
+
+import java.util.*;
+
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+
+abstract public class PlotData implements Runnable {
+
+    protected SimulationModel model;
+    protected HashSet<Particle> inputData;
+
+    protected ArrayList<Double> extractedData;
+    protected HashMap<Integer,Integer> plotPoints;
+
+    protected double maxValue = 0;
+    protected int maxValueCount = 0;
+    protected int numberOfParticles = 0;
+
+    protected int xScalePoints = 10;
+    protected int yScalePoints = 10;
+
+    protected JFrame view = null;
+    protected int refreshPeriod = 5;
+
+    public PlotData(SimulationModel model, int xScalePoints, int yScalePoints, int refreshPeriod) {
+
+        extractedData = new ArrayList<Double>();
+        plotPoints = new HashMap<Integer,Integer>();
+
+        this.model = model;
+
+        if (xScalePoints > 0) {
+            this.xScalePoints = xScalePoints;
+        }
+
+        if (yScalePoints > 0) {
+            this.yScalePoints = yScalePoints;
+        }
+        
+        if (refreshPeriod > 0) {
+            this.refreshPeriod = refreshPeriod;
+        }
+    }
+
+    //Getters
+
+    public double getMaxValue() {
+        return maxValue;
+    }
+
+    public int getNumberOfParticles() {
+        return numberOfParticles;
+    }
+
+    public int getMaxValueCount() {
+        return maxValueCount;
+    }
+
+    public HashMap<Integer,Integer> getPlotPoints() {
+        return plotPoints;
+    }
+
+    public int getXScale() {
+        return xScalePoints;
+    }
+
+    public int getYScale() {
+        return yScalePoints;
+    }
+
+    public void setView(JFrame v) { 
+        view = v; 
+    }
+
+    protected void extractData() {
+        inputData.forEach(particle -> extractedData.add(1.0));
+    }
+
+    protected void calculateData() {
+        extractedData.clear();
+        plotPoints.clear();
+
+        inputData = model.getParticles();
+        numberOfParticles = inputData.size();
+
+        extractData();
+        maxValue = Collections.max(extractedData);
+
+        //Add rescaled X points if not already present
+        for (Double inputPoint : extractedData) {
+            if (!(plotPoints.containsValue(inputPoint.intValue()))) {
+                plotPoints.put((int)((((double)xScalePoints)/maxValue)*inputPoint.doubleValue()), 0);
+            }
+        }
+
+        //Assign Y values
+        for(Integer valueScaleKey : plotPoints.keySet()) {
+            for (Double inputValue : extractedData) {
+                if ((int)((((double)xScalePoints)/maxValue)*inputValue.doubleValue()) == valueScaleKey) {
+                    plotPoints.put(valueScaleKey, plotPoints.get(valueScaleKey) + 1);
+                }
+            }
+        }
+
+        Map.Entry<Integer,Integer> maxValueCountEntry = null;
+
+        for(Map.Entry<Integer,Integer> valueCount : plotPoints.entrySet()) {
+
+			if (maxValueCountEntry == null || valueCount.getValue().compareTo(maxValueCountEntry.getValue()) > 0)
+			{
+				maxValueCountEntry = valueCount;
+			}
+		}
+
+        maxValueCount = maxValueCountEntry.getValue();
+
+        //Rescale Y
+        for(Integer valueScaleKey : plotPoints.keySet()) {
+            plotPoints.put(valueScaleKey, ((yScalePoints/maxValueCount) * plotPoints.get(valueScaleKey)));
+        }
+    }
+
+    public void run() {
+        while(true) {
+            try {
+                Thread.sleep(refreshPeriod);
+            } 
+            catch (InterruptedException ie) { 
+                JOptionPane.showMessageDialog(new JFrame(), "Interruption has occured!");
+            }
+            calculateData();
+            view.repaint();
+        }
+    }   
+}
