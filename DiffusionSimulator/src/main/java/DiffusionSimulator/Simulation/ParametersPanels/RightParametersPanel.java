@@ -1,12 +1,12 @@
 package DiffusionSimulator.Simulation.ParametersPanels;
 
 import DiffusionSimulator.EnergyPlotFrame;
+import DiffusionSimulator.PlotData;
 import DiffusionSimulator.VelocityPlotFrame;
 import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationFrame;
 import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
 
-import javax.swing.JButton;
-import javax.swing.JPanel;
+import javax.swing.*;
 
 import java.awt.*;
 
@@ -16,6 +16,8 @@ import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.set
 public class RightParametersPanel extends JPanel {
     private final SimulationFrame view;
     private final ParameterPanel parameterPanel;
+    private JFrame speedFrame;
+    private JFrame energyFrame;
 
     public RightParametersPanel(SimulationFrame view, SimulationModel model) {
         this.view = view;
@@ -32,11 +34,13 @@ public class RightParametersPanel extends JPanel {
         setComponentSize(startButton, new Dimension(150, 50));
 
         energyButton.addActionListener(e -> {
-            new EnergyPlotFrame("Diffusion Simulator Particle Velocity Statistic Plot", 700, 500, 50, model);
+            if (speedFrame != null) speedFrame.dispose();
+            speedFrame = new EnergyPlotFrame("Diffusion Simulator Particle Velocity Statistic Plot", 700, 500, 50, model);
         });
 
         speedButton.addActionListener(e -> {
-            new VelocityPlotFrame("Diffusion Simulator Particle Velocity Statistic Plot", 700, 500, 50, model);
+            if (energyFrame != null) energyFrame.dispose();
+            energyFrame = new VelocityPlotFrame("Diffusion Simulator Particle Velocity Statistic Plot", 700, 500, 50, model);
         });
 
         startButton.addActionListener(e -> {
@@ -47,6 +51,8 @@ public class RightParametersPanel extends JPanel {
                energyButton.setEnabled(true);
                speedButton.setEnabled(true);
            } else {
+               if (speedFrame != null) speedFrame.dispose();
+               if (energyFrame != null) energyFrame.dispose();
                this.view.reset();
            }
         });
