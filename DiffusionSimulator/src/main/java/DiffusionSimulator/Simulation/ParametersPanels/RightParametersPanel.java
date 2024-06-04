@@ -1,6 +1,7 @@
 package DiffusionSimulator.Simulation.ParametersPanels;
 
-import DiffusionSimulator.PlotFrame;
+import DiffusionSimulator.EnergyPlotFrame;
+import DiffusionSimulator.VelocityPlotFrame;
 import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationFrame;
 import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
 
@@ -31,7 +32,11 @@ public class RightParametersPanel extends JPanel {
         setComponentSize(startButton, new Dimension(150, 50));
 
         energyButton.addActionListener(e -> {
-             new PlotFrame("Diffusion Simulator Particle Energy Statistic Plot", 700, 500, model.getParticles());
+            new EnergyPlotFrame("Diffusion Simulator Particle Velocity Statistic Plot", 700, 500, 50, model);
+        });
+
+        speedButton.addActionListener(e -> {
+            new VelocityPlotFrame("Diffusion Simulator Particle Velocity Statistic Plot", 700, 500, 50, model);
         });
 
         speedButton.addActionListener(e -> {

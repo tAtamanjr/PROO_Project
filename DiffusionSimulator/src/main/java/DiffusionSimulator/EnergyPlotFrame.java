@@ -1,6 +1,6 @@
 package DiffusionSimulator;
 
-import DiffusionSimulator.Simulation.SimulationObjects.Particle;
+import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -8,21 +8,24 @@ import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.util.*;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
-public class PlotFrame extends JFrame {
-    private PlotDataModel model;
+public class EnergyPlotFrame extends JFrame {
+    private PlotData model;
     private PlotPanel plotPanel;
 
-    public PlotFrame(String title, int plotXSize, int plotYSize, HashSet<Particle> inputData) {
+    public EnergyPlotFrame(String title, int plotXSize, int plotYSize, int refreshPeriod, SimulationModel particleModel) {
         super(title);
 
-        model = new PlotDataModel(inputData, plotXSize, plotYSize);
-        model.calculateData();
-        //new Thread(model).start();
+        model = new EnergyPlotData(particleModel, plotXSize, plotYSize, refreshPeriod);
+        model.setView(this);
+
+        plotPanel = new PlotPanel(model);
+        add(plotPanel, BorderLayout.CENTER);
+        add(new PlotXLabel(model,"Energy [%] E_max = "," eV"), BorderLayout.SOUTH);
+        add(new PlotYLabel(model), BorderLayout.WEST);
 
         var plotTitlePanel = new JPanel();
         var plotTitlePanelLayout = new GridLayout();
@@ -59,14 +62,10 @@ public class PlotFrame extends JFrame {
         
         add(plotTitlePanel, BorderLayout.NORTH);
         
-        plotPanel = new PlotPanel(model);
-        add(plotPanel, BorderLayout.CENTER);
-        add(new PlotXLabel(model), BorderLayout.SOUTH);
-        add(new PlotYLabel(model), BorderLayout.WEST);
-        
         pack();
         setResizable(false);
         setLocationRelativeTo(null);
         setVisible(true);
+        new Thread(model).start();
     }
 }

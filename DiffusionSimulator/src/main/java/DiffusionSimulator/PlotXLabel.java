@@ -5,21 +5,25 @@ import javax.swing.*;
 
 public class PlotXLabel extends JPanel {
 
-    private final int xLabelWidth;
-    private final int xLabelHeight = 50;
-    private final int xLabelMargin =  100; 
-    private final Color xLabelColor = Color.BLACK;
-    private final int scaleMarkers = 20;
+    protected final int xLabelWidth;
+    protected final int xLabelHeight = 50;
+    protected final int xLabelMargin =  100; 
+    protected final Color xLabelColor = Color.BLACK;
+    protected final int scaleMarkers = 20;
 
-    private PlotDataModel model;
+    protected PlotData model;
+    
+    protected String xLabelText = "X Label Value_max =";
+    protected String xLabelUnit = " Unit";
 
-    public PlotXLabel(PlotDataModel model) {   
+    public PlotXLabel(PlotData model, String xLabelText, String xLabelUnit) {   
         super();        
+        this.xLabelText = new String(xLabelText);
+        this.xLabelUnit = new String(xLabelUnit);
         this.model = model;
         xLabelWidth = this.model.getXScale();
 
         setPreferredSize(new Dimension(xLabelWidth+xLabelMargin, xLabelHeight));       
-        //setBackground(Color.WHITE);
     }
 
     @Override
@@ -43,9 +47,8 @@ public class PlotXLabel extends JPanel {
         g2d.drawLine(xLabelMargin, 0, xLabelWidth+xLabelMargin, 0);
 
         g2d.setFont(new Font("Verdana",1,20));
-        g2d.drawString("Energy[%] Emax =" + (float)model.getMaxEnergy() + " J", xLabelWidth/2, xLabelHeight-5);
+        g2d.drawString(xLabelText + (float)model.getMaxValue() + xLabelUnit, xLabelWidth/2, xLabelHeight-5);
 
         g2d.dispose();
-
     }  
 }
