@@ -92,7 +92,7 @@ public class SimulationModel {
                        ((op == 0) ? colorForLeftSideParticles : colorForRightSideParticles),
                        getFixture(size),
                        mass,
-                       speed,
+                       speed * 5.0,
                        op
                );
                this.addParticle(op, particle);

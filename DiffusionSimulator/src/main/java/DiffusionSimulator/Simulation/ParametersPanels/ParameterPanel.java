@@ -62,7 +62,7 @@ public class ParameterPanel extends JPanel {
         setComponentSize(panel, new Dimension(150, 100));
         panel.setLayout(new BorderLayout());
 
-        JLabel label = new JLabel("Size: 6");
+        JLabel label = new JLabel("Size [microns]: 6");
         setComponentSize(label, new Dimension(150, 20));
 
         this.size = new JSlider(2, 10, 6);
@@ -75,7 +75,7 @@ public class ParameterPanel extends JPanel {
             JSlider s = (JSlider) e.getSource();
             if (!s.getValueIsAdjusting()) {
                 int value = s.getValue();
-                label.setText("Size: " + value);
+                label.setText("Size [micron]: " + value);
             }
         });
 
@@ -90,7 +90,7 @@ public class ParameterPanel extends JPanel {
         setComponentSize(panel, new Dimension(150, 100));
         panel.setLayout(new BorderLayout());
 
-        JLabel label = new JLabel("Mass: 55");
+        JLabel label = new JLabel("Mass [rg]: 55");
         setComponentSize(label, new Dimension(150, 20));
 
         this.mass = new JSlider(10, 100, 55);
@@ -103,7 +103,7 @@ public class ParameterPanel extends JPanel {
             JSlider s = (JSlider) e.getSource();
             if (!s.getValueIsAdjusting()) {
                 int value = s.getValue();
-                label.setText("Mass: " + value);
+                label.setText("Mass [rg]: " + value);
             }
         });
 
@@ -118,20 +118,20 @@ public class ParameterPanel extends JPanel {
         setComponentSize(panel, new Dimension(150, 100));
         panel.setLayout(new BorderLayout());
 
-        JLabel label = new JLabel("Speed: 550");
+        JLabel label = new JLabel("Speed [microns/s]: 110");
         setComponentSize(label, new Dimension(150, 20));
 
-        this.speed = new JSlider(100, 1000, 550);
+        this.speed = new JSlider(20, 200, 110);
         setComponentSize(this.speed, new Dimension(150, 40));
-        this.speed.setMinorTickSpacing(100);
-        this.speed.setMajorTickSpacing(300);
+        this.speed.setMinorTickSpacing(30);
+        this.speed.setMajorTickSpacing(90);
         this.speed.setPaintLabels(true);
         this.speed.setPaintTicks(true);
         this.speed.addChangeListener((e) -> {
             JSlider s = (JSlider) e.getSource();
             if (!s.getValueIsAdjusting()) {
                 int value = s.getValue();
-                label.setText("Speed: " + value);
+                label.setText("Speed [microns/s]: " + value);
             }
         });
 
