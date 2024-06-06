@@ -1,19 +1,26 @@
 package DiffusionSimulator.Simulation.Graphs;
 
+import static java.awt.Color.RED;
+
 import DiffusionSimulator.Simulation.Other.PointComparator;
 
-import java.awt.*;
-import java.util.*;
-import javax.swing.*;
+import javax.swing.JPanel;
+
+import java.util.ArrayList;
+
+import java.awt.Graphics2D;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Color;
+import java.awt.Point;
 
 public class PlotPanel extends JPanel {
+    public ArrayList<Point> plotPoints;
 
     private final int plotHeight;
-    private final Color plotColor = Color.RED;
+    private final Color plotColor = RED;
 
     private final PlotData model;
-
-    public ArrayList<Point> plotPoints;
 
     public PlotPanel(PlotData model) {   
         super();  

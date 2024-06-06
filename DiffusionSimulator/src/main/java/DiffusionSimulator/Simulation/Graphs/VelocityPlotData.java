@@ -3,7 +3,6 @@ package DiffusionSimulator.Simulation.Graphs;
 import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
 
 public class VelocityPlotData extends PlotData {
-
     public VelocityPlotData(SimulationModel model, int xScalePoints, int yScalePoints, int refreshPeriod) {
         super(model,xScalePoints,yScalePoints,refreshPeriod);
     }

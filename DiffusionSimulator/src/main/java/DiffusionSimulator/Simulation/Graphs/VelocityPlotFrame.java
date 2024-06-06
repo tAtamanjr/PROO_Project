@@ -1,19 +1,30 @@
 package DiffusionSimulator.Simulation.Graphs;
 
-import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
-
-import java.awt.*;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-
-import javax.imageio.ImageIO;
-import javax.swing.*;
-
 import static java.awt.Font.BOLD;
 
-public class VelocityPlotFrame extends JFrame {
+import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
 
+import java.awt.image.BufferedImage;
+
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+import java.awt.Graphics2D;
+import java.awt.Container;
+import java.awt.Font;
+
+import java.io.IOException;
+import java.io.File;
+
+import javax.imageio.ImageIO;
+
+import javax.swing.SwingConstants;
+import javax.swing.JOptionPane;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.JLabel;
+
+public class VelocityPlotFrame extends JFrame {
     public VelocityPlotFrame(String title, int plotXSize, int plotYSize, int refreshPeriod, SimulationModel particleModel) {
         super(title);
 

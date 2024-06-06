@@ -3,7 +3,6 @@ package DiffusionSimulator.Simulation.Graphs;
 import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
 
 public class EnergyPlotData extends PlotData {
-
     public EnergyPlotData(SimulationModel model, int xScalePoints, int yScalePoints, int refreshPeriod) {
         super(model,xScalePoints,yScalePoints,refreshPeriod);
     }

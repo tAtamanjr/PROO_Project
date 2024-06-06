@@ -1,16 +1,22 @@
 package DiffusionSimulator.Simulation.Graphs;
 
+import static java.awt.Color.BLACK;
 import static java.awt.Font.BOLD;
 
-import java.awt.*;
-import javax.swing.*;
+import javax.swing.JPanel;
+
+import java.awt.BasicStroke;
+import java.awt.Graphics2D;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Color;
+import java.awt.Font;
 
 public class PlotXLabel extends JPanel {
-
     protected final int xLabelWidth;
     protected final int xLabelHeight = 50;
     protected final int xLabelMargin =  100; 
-    protected final Color xLabelColor = Color.BLACK;
+    protected final Color xLabelColor = BLACK;
     protected final int scaleMarkers = 20;
 
     protected PlotData model;

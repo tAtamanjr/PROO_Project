@@ -3,13 +3,16 @@ package DiffusionSimulator.Simulation.Graphs;
 import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
 import DiffusionSimulator.Simulation.SimulationObjects.Particle;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
 
-import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import javax.swing.JFrame;
 
 abstract public class PlotData implements Runnable {
-
     protected SimulationModel model;
     protected HashSet<Particle> inputData;
 
@@ -110,7 +113,6 @@ abstract public class PlotData implements Runnable {
         Map.Entry<Integer,Integer> maxValueCountEntry = null;
 
         for(Map.Entry<Integer,Integer> valueCount : plotPoints.entrySet()) {
-
 			if (maxValueCountEntry == null || valueCount.getValue().compareTo(maxValueCountEntry.getValue()) > 0)
 			{
 				maxValueCountEntry = valueCount;
