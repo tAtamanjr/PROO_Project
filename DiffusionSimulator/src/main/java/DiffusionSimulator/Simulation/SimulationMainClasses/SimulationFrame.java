@@ -1,8 +1,10 @@
 package DiffusionSimulator.Simulation.SimulationMainClasses;
 
-import DiffusionSimulator.Simulation.Other.SimulationParameters;
-import DiffusionSimulator.Simulation.ParametersPanels.LeftParametersPanel;
 import DiffusionSimulator.Simulation.ParametersPanels.RightParametersPanel;
+import DiffusionSimulator.Simulation.ParametersPanels.LeftParametersPanel;
+
+import DiffusionSimulator.Simulation.Other.SimulationParameters;
+
 import org.dyn4j.dynamics.Body;
 import org.dyn4j.world.World;
 

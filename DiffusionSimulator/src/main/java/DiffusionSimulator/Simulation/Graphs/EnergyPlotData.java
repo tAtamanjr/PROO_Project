@@ -1,4 +1,4 @@
-package DiffusionSimulator;
+package DiffusionSimulator.Simulation.Graphs;
 
 import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
 

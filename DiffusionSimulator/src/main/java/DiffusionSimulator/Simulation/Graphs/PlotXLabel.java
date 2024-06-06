@@ -1,4 +1,6 @@
-package DiffusionSimulator;
+package DiffusionSimulator.Simulation.Graphs;
+
+import static java.awt.Font.PLAIN;
 
 import java.awt.*;
 import javax.swing.*;
@@ -18,8 +20,8 @@ public class PlotXLabel extends JPanel {
 
     public PlotXLabel(PlotData model, String xLabelText, String xLabelUnit) {   
         super();        
-        this.xLabelText = new String(xLabelText);
-        this.xLabelUnit = new String(xLabelUnit);
+        this.xLabelText = xLabelText;
+        this.xLabelUnit = xLabelUnit;
         this.model = model;
         xLabelWidth = this.model.getXScale();
 
@@ -33,7 +35,7 @@ public class PlotXLabel extends JPanel {
         var g2d = (Graphics2D)g;
 
         g2d.setColor(xLabelColor);
-        g2d.setFont(new Font("Verdana",1,15));
+        g2d.setFont(new Font("Verdana",PLAIN,15));
 
         for(int i = 1; i < scaleMarkers; i++) {
             g2d.drawLine(i*xLabelWidth/scaleMarkers +xLabelMargin, 0, i*xLabelWidth/scaleMarkers +xLabelMargin, xLabelHeight-40);
@@ -46,7 +48,7 @@ public class PlotXLabel extends JPanel {
 
         g2d.drawLine(xLabelMargin, 0, xLabelWidth+xLabelMargin, 0);
 
-        g2d.setFont(new Font("Verdana",1,20));
+        g2d.setFont(new Font("Verdana",PLAIN,20));
         g2d.drawString(xLabelText + (float)model.getMaxValue() + xLabelUnit, xLabelWidth/2, xLabelHeight-5);
 
         g2d.dispose();

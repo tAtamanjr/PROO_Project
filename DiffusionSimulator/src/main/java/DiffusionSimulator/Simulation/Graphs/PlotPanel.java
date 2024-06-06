@@ -1,4 +1,6 @@
-package DiffusionSimulator;
+package DiffusionSimulator.Simulation.Graphs;
+
+import DiffusionSimulator.Simulation.Other.PointComparator;
 
 import java.awt.*;
 import java.util.*;
@@ -25,7 +27,7 @@ public class PlotPanel extends JPanel {
         setPreferredSize(new Dimension(plotWidth+plotMargin, plotHeight+plotMargin));       
         setBackground(Color.GRAY);
 
-        plotPoints = new ArrayList<Point>();
+        plotPoints = new ArrayList<>();
 
 
     }
@@ -45,7 +47,7 @@ public class PlotPanel extends JPanel {
             plotPoints.add(newPoint);   
         }  
 
-        Collections.sort(plotPoints, new PointCompare());
+        plotPoints.sort(new PointComparator());
 
         Point lastPoint = new Point(0,plotHeight);
 
@@ -56,19 +58,4 @@ public class PlotPanel extends JPanel {
 
         g2d.dispose();
     }  
-}
-
-class PointCompare implements Comparator<Point> {
-
-public int compare(Point a, Point b) {
-    if (a.x < b.x) {
-        return -1;
-    }
-    else if (a.x > b.x) {
-        return 1;
-    }
-    else {
-        return 0;
-    }
-}
 }

@@ -1,4 +1,6 @@
-package DiffusionSimulator;
+package DiffusionSimulator.Simulation.Graphs;
+
+import static java.awt.Font.PLAIN;
 
 import java.awt.*;
 import java.awt.geom.AffineTransform;
@@ -41,7 +43,7 @@ public class PlotYLabel extends JPanel {
 
         g2d.drawLine(yLabelWidth, yLabelHeight, yLabelWidth, 0);
 
-        Font font = new Font("Verdana",1,20);
+        Font font = new Font("Verdana",PLAIN,20);
         AffineTransform affineTransform = new AffineTransform();
         affineTransform.rotate(Math.toRadians(270), 0, 0);
         Font rotatedFont = font.deriveFont(affineTransform);

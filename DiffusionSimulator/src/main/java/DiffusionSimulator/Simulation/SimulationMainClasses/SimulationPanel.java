@@ -3,10 +3,12 @@ package DiffusionSimulator.Simulation.SimulationMainClasses;
 import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.setComponentSize;
 import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.NANO_TO_BASE;
 
-import static java.awt.Color.WHITE;
 import static org.dyn4j.world.World.ZERO_GRAVITY;
 
+import static java.awt.Color.WHITE;
+
 import DiffusionSimulator.Simulation.SimulationObjects.Particle;
+
 import org.dyn4j.dynamics.Body;
 
 import org.dyn4j.world.World;

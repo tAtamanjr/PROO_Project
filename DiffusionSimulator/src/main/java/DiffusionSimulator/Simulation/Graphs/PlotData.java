@@ -1,4 +1,4 @@
-package DiffusionSimulator;
+package DiffusionSimulator.Simulation.Graphs;
 
 import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
 import DiffusionSimulator.Simulation.SimulationObjects.Particle;
@@ -28,8 +28,8 @@ abstract public class PlotData implements Runnable {
 
     public PlotData(SimulationModel model, int xScalePoints, int yScalePoints, int refreshPeriod) {
 
-        extractedData = new ArrayList<Double>();
-        plotPoints = new HashMap<Integer,Integer>();
+        extractedData = new ArrayList<>();
+        plotPoints = new HashMap<>();
 
         this.model = model;
 
@@ -47,7 +47,6 @@ abstract public class PlotData implements Runnable {
     }
 
     //Getters
-
     public double getMaxValue() {
         return maxValue;
     }
@@ -93,14 +92,14 @@ abstract public class PlotData implements Runnable {
         //Add rescaled X points if not already present
         for (Double inputPoint : extractedData) {
             if (!(plotPoints.containsValue(inputPoint.intValue()))) {
-                plotPoints.put((int)((((double)xScalePoints)/maxValue)*inputPoint.doubleValue()), 0);
+                plotPoints.put((int)((((double)xScalePoints)/maxValue)* inputPoint), 0);
             }
         }
 
         //Assign Y values
         for(Integer valueScaleKey : plotPoints.keySet()) {
             for (Double inputValue : extractedData) {
-                if ((int)((((double)xScalePoints)/maxValue)*inputValue.doubleValue()) == valueScaleKey) {
+                if ((int)((((double)xScalePoints)/maxValue)* inputValue) == valueScaleKey) {
                     plotPoints.put(valueScaleKey, plotPoints.get(valueScaleKey) + 1);
                 }
             }
@@ -116,12 +115,11 @@ abstract public class PlotData implements Runnable {
 			}
 		}
 
+        assert maxValueCountEntry != null;
         maxValueCount = maxValueCountEntry.getValue();
 
         //Rescale Y
-        for(Integer valueScaleKey : plotPoints.keySet()) {
-            plotPoints.put(valueScaleKey, ((yScalePoints/maxValueCount) * plotPoints.get(valueScaleKey)));
-        }
+        plotPoints.replaceAll((k, v) -> ((yScalePoints / maxValueCount) * plotPoints.get(k)));
     }
 
     public void run() {
@@ -130,7 +128,7 @@ abstract public class PlotData implements Runnable {
                 Thread.sleep(refreshPeriod);
             } 
             catch (InterruptedException ie) { 
-                JOptionPane.showMessageDialog(new JFrame(), "Interruption has occured!");
+                JOptionPane.showMessageDialog(new JFrame(), "Interruption has occurred!");
             }
             calculateData();
             view.repaint();

@@ -11,7 +11,6 @@ import java.awt.Dimension;
 import java.awt.Component;
 import java.awt.Color;
 
-
 public class UsefulParametersAndMethods {
     public static final Color colorForLeftSideParticles = GREEN;
     public static final Color colorForRightSideParticles = RED;

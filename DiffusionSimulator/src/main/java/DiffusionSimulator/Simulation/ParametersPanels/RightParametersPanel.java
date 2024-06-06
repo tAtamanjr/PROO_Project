@@ -1,17 +1,18 @@
 package DiffusionSimulator.Simulation.ParametersPanels;
 
-import DiffusionSimulator.EnergyPlotFrame;
-import DiffusionSimulator.PlotData;
-import DiffusionSimulator.VelocityPlotFrame;
-import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationFrame;
-import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
-
-import javax.swing.*;
-
-import java.awt.*;
-
 import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.setComponentSize;
 
+import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationFrame;
+import DiffusionSimulator.Simulation.SimulationMainClasses.SimulationModel;
+import DiffusionSimulator.Simulation.Graphs.VelocityPlotFrame;
+import DiffusionSimulator.Simulation.Graphs.EnergyPlotFrame;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+
+import java.awt.BorderLayout;
+import java.awt.Dimension;
 
 public class RightParametersPanel extends JPanel {
     private final SimulationFrame view;

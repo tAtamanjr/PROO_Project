@@ -1,5 +1,7 @@
 package DiffusionSimulator.Simulation.ParametersPanels;
 
+import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.setComponentSize;
+
 import javax.swing.BoxLayout;
 import javax.swing.JSlider;
 import javax.swing.JLabel;
@@ -7,8 +9,6 @@ import javax.swing.JPanel;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-
-import static DiffusionSimulator.Simulation.Other.UsefulParametersAndMethods.setComponentSize;
 
 public class ParameterPanel extends JPanel {
     private JSlider amount;
