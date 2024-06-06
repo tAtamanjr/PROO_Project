@@ -8,12 +8,10 @@ import javax.swing.*;
 
 public class PlotPanel extends JPanel {
 
-    private final int plotWidth;
     private final int plotHeight;
-    private final int plotMargin =  0; 
     private final Color plotColor = Color.RED;
 
-    private PlotData model;
+    private final PlotData model;
 
     public ArrayList<Point> plotPoints;
 
@@ -21,10 +19,11 @@ public class PlotPanel extends JPanel {
         super();  
 
         this.model = model;
-        plotWidth = model.getXScale();
+        int plotWidth = model.getXScale();
         plotHeight = model.getYScale();
 
-        setPreferredSize(new Dimension(plotWidth+plotMargin, plotHeight+plotMargin));       
+        int plotMargin = 0;
+        setPreferredSize(new Dimension(plotWidth + plotMargin, plotHeight+ plotMargin));
         setBackground(Color.GRAY);
 
         plotPoints = new ArrayList<>();
