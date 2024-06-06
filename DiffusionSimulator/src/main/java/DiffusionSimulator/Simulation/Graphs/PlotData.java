@@ -84,6 +84,7 @@ abstract public class PlotData implements Runnable {
         plotPoints.clear();
 
         inputData = model.getParticles();
+        if (inputData == null) return;
         numberOfParticles = inputData.size();
 
         extractData();

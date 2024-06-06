@@ -21,6 +21,7 @@ import java.util.HashSet;
 
 public class SimulationModel {
     private final World<Body> world;
+    private boolean active = false;
 
     private SimulationParameters simulationParameters;
 
@@ -32,6 +33,7 @@ public class SimulationModel {
     }
 
     public void updateObjects() {
+        this.active = false;
         this.clear();
 
         this.world.addBody(new Walls());
@@ -45,9 +47,11 @@ public class SimulationModel {
                 1, simulationParameters.rightAmount(),
                 simulationParameters.rightSize(), simulationParameters.rightMass(), simulationParameters.rightSpeed()
         );
+        this.active = true;
     }
 
     public HashSet<Particle> getParticles() {
+        if(!this.active) return null;
         HashSet<Particle> particles = new HashSet<>();
         particles.addAll(leftSideParticles);
         particles.addAll(rightSideParticles);
