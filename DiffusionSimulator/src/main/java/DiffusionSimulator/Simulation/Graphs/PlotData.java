@@ -87,6 +87,7 @@ abstract public class PlotData implements Runnable {
         numberOfParticles = inputData.size();
 
         extractData();
+        if (extractedData.isEmpty()) return;
         maxValue = Collections.max(extractedData);
 
         //Add rescaled X points if not already present
