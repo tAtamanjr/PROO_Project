@@ -52,8 +52,6 @@ public class RightParametersPanel extends JPanel {
                energyButton.setEnabled(true);
                speedButton.setEnabled(true);
            } else {
-               //if (speedFrame != null) speedFrame.dispose();
-               //if (energyFrame != null) energyFrame.dispose();
                this.view.reset();
            }
         });
