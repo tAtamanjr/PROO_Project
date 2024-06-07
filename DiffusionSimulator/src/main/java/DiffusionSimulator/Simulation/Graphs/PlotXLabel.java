@@ -4,10 +4,8 @@ import static java.awt.Color.BLACK;
 import static java.awt.Font.BOLD;
 
 import javax.swing.JPanel;
-import javax.swing.JSlider;
 
 import java.awt.BasicStroke;
-import java.awt.BorderLayout;
 import java.awt.Graphics2D;
 import java.awt.Dimension;
 import java.awt.Graphics;
