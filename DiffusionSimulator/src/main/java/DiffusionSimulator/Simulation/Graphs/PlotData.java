@@ -29,6 +29,8 @@ abstract public class PlotData implements Runnable {
     protected JFrame view = null;
     protected int refreshPeriod = 5;
 
+    protected double maxProcentage = 1;
+
     public PlotData(SimulationModel model, int xScalePoints, int yScalePoints, int refreshPeriod) {
 
         extractedData = new ArrayList<>();
@@ -74,8 +76,13 @@ abstract public class PlotData implements Runnable {
         return yScalePoints;
     }
 
+    //Setters
     public void setView(JFrame v) { 
         view = v; 
+    }
+
+    public void setMaxProcentage(int newMax) {
+        maxProcentage = (double)newMax/100.0;
     }
 
     protected void extractData() {
@@ -93,18 +100,18 @@ abstract public class PlotData implements Runnable {
         extractData();
         if (extractedData.isEmpty()) return;
         maxValue = Collections.max(extractedData);
-
+        double tempMaxValue = maxValue*maxProcentage;
         //Add rescaled X points if not already present
         for (Double inputPoint : extractedData) {
             if (!(plotPoints.containsValue(inputPoint.intValue()))) {
-                plotPoints.put((int)((((double)xScalePoints)/maxValue)* inputPoint), 0);
+                plotPoints.put((int)((((double)xScalePoints)/tempMaxValue)* inputPoint), 0);
             }
         }
 
         //Assign Y values
         for(Integer valueScaleKey : plotPoints.keySet()) {
             for (Double inputValue : extractedData) {
-                if ((int)((((double)xScalePoints)/maxValue)* inputValue) == valueScaleKey) {
+                if ((int)((((double)xScalePoints)/tempMaxValue)* inputValue) == valueScaleKey) {
                     plotPoints.put(valueScaleKey, plotPoints.get(valueScaleKey) + 1);
                 }
             }

@@ -22,18 +22,25 @@ import javax.swing.JOptionPane;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JSlider;
 import javax.swing.JLabel;
 
 public class EnergyPlotFrame extends JFrame {
+
+    private PlotXLabel XLabel;
+    private PlotData model;
+    
     public EnergyPlotFrame(String title, int plotXSize, int plotYSize, int refreshPeriod, SimulationModel particleModel) {
         super(title);
 
-        PlotData model = new EnergyPlotData(particleModel, plotXSize, plotYSize, refreshPeriod);
+        model = new EnergyPlotData(particleModel, plotXSize, plotYSize, refreshPeriod);
         model.setView(this);
 
         PlotPanel plotPanel = new PlotPanel(model);
         add(plotPanel, BorderLayout.CENTER);
-        add(new PlotXLabel(model,"Energy [%] E_max = "," eV"), BorderLayout.SOUTH);
+
+        XLabel = new PlotXLabel(model,"Energy [%] E_max = "," eV");
+        add(XLabel, BorderLayout.SOUTH);
         add(new PlotYLabel(model), BorderLayout.WEST);
 
         var plotTitlePanel = new JPanel();
@@ -45,7 +52,32 @@ public class EnergyPlotFrame extends JFrame {
         var plotTitle = new JLabel("Particle energy statistic plot", SwingConstants.CENTER);
         plotTitle.setFont(new Font("Verdana", BOLD,20));
 
+        var xScaleSliderPanel = new JPanel();
+        xScaleSliderPanel.setLayout(new BorderLayout());
+
+        var xScaleSlider = new JSlider(10,100,100);
+        xScaleSlider.setPaintTicks(true);
+        xScaleSlider.setPaintLabels(true);
+        xScaleSlider.setMajorTickSpacing(10);
+        xScaleSlider.setSnapToTicks(true);
+
+        xScaleSlider.addChangeListener((e) -> {
+            JSlider s = (JSlider) e.getSource();
+            if (!s.getValueIsAdjusting()) {
+                XLabel.setMaxProcentage(s.getValue());
+                model.setMaxProcentage(s.getValue());
+            }
+        });
+
+        var xScaleSliderLabel = new JLabel();
+        xScaleSliderLabel.setFont(new Font("Verdana",Font.PLAIN,14));
+        xScaleSliderLabel.setText("Set max energy value scale");
+
+        xScaleSliderPanel.add(xScaleSlider, BorderLayout.SOUTH);
+        xScaleSliderPanel.add(xScaleSliderLabel, BorderLayout.CENTER);
+
         plotTitlePanel.add(plotTitle);
+        plotTitlePanel.add(xScaleSliderPanel);
         plotTitlePanel.add(saveButton);
         
         add(plotTitlePanel, BorderLayout.NORTH);

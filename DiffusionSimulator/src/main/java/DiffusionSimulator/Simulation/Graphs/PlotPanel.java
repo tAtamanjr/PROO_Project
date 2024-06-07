@@ -34,8 +34,6 @@ public class PlotPanel extends JPanel {
         setBackground(Color.GRAY);
 
         plotPoints = new ArrayList<>();
-
-
     }
 
     @Override

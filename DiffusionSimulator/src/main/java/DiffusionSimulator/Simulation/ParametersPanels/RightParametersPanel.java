@@ -36,12 +36,12 @@ public class RightParametersPanel extends JPanel {
 
         energyButton.addActionListener(e -> {
             if (speedFrame != null) speedFrame.dispose();
-            speedFrame = new EnergyPlotFrame("Diffusion Simulator Particle Velocity Statistic Plot", 700, 500, 50, model);
+            speedFrame = new EnergyPlotFrame("Diffusion Simulator Particle Velocity Statistic Plot", 900, 500, 50, model);
         });
 
         speedButton.addActionListener(e -> {
             if (energyFrame != null) energyFrame.dispose();
-            energyFrame = new VelocityPlotFrame("Diffusion Simulator Particle Velocity Statistic Plot", 700, 500, 50, model);
+            energyFrame = new VelocityPlotFrame("Diffusion Simulator Particle Velocity Statistic Plot", 900, 500, 50, model);
         });
 
         startButton.addActionListener(e -> {

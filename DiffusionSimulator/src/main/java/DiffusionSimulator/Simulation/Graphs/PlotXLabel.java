@@ -4,8 +4,10 @@ import static java.awt.Color.BLACK;
 import static java.awt.Font.BOLD;
 
 import javax.swing.JPanel;
+import javax.swing.JSlider;
 
 import java.awt.BasicStroke;
+import java.awt.BorderLayout;
 import java.awt.Graphics2D;
 import java.awt.Dimension;
 import java.awt.Graphics;
@@ -13,16 +15,18 @@ import java.awt.Color;
 import java.awt.Font;
 
 public class PlotXLabel extends JPanel {
-    protected final int xLabelWidth;
-    protected final int xLabelHeight = 50;
-    protected final int xLabelMargin =  100; 
-    protected final Color xLabelColor = BLACK;
-    protected final int scaleMarkers = 20;
+    private final int xLabelWidth;
+    private final int xLabelHeight = 50;
+    private final int xLabelMargin =  100; 
+    private final Color xLabelColor = BLACK;
+    private final int scaleMarkers = 20;
 
-    protected PlotData model;
+    private PlotData model;
     
-    protected String xLabelText = "X Label Value_max =";
-    protected String xLabelUnit = " Unit";
+    private String xLabelText = "X Label Value_max =";
+    private String xLabelUnit = " Unit";
+
+    private int maxProcentage = 100;
 
     public PlotXLabel(PlotData model, String xLabelText, String xLabelUnit) {   
         super();        
@@ -31,7 +35,7 @@ public class PlotXLabel extends JPanel {
         this.model = model;
         xLabelWidth = this.model.getXScale();
 
-        setPreferredSize(new Dimension(xLabelWidth+xLabelMargin, xLabelHeight));       
+        setPreferredSize(new Dimension(xLabelWidth+xLabelMargin, xLabelHeight));     
     }
 
     @Override
@@ -45,7 +49,7 @@ public class PlotXLabel extends JPanel {
 
         for(int i = 1; i < scaleMarkers; i++) {
             g2d.drawLine(i*xLabelWidth/scaleMarkers +xLabelMargin, 0, i*xLabelWidth/scaleMarkers +xLabelMargin, xLabelHeight-40);
-            g2d.drawString((int)((double)i/(double)scaleMarkers*100.0) + "", i*xLabelWidth/scaleMarkers +xLabelMargin - 10, xLabelHeight-25);
+            g2d.drawString((int)((double)i/(double)scaleMarkers*maxProcentage) + "", i*xLabelWidth/scaleMarkers +xLabelMargin - 10, xLabelHeight-25);
         }
         
         g2d.drawString("0", xLabelMargin-15, xLabelHeight/2-5);
@@ -59,4 +63,12 @@ public class PlotXLabel extends JPanel {
 
         g2d.dispose();
     }  
+
+    public void setMaxProcentage(int newMax) {
+        maxProcentage = newMax;
+    }
+
+    public int getMaxProcentage() {
+        return maxProcentage;
+    }
 }
