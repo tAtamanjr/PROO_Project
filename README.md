@@ -5,6 +5,5 @@ Oleksandr Bolbat, Szymon Bartosik
 
 Celem projektu jest graficzna symulacja ruchu cząsek w 2D o parametrach (masa, wielkość, pęwd itd.) ustalanch przez użytkownika w przestrzeni ograniczonej nieruchomymi obiektami o róznych kształtach rozmieszczanych na płaszczyźnie przez użytkownika.
 
-TODO:
-- [ ] Rysowanie wykresu w czasie rzeczywistym
-- [ ] Kalkulacje do wykresu w oddzielnym wątku
+![alt text](Energy_Plot.png "Rozkład energii cząstek")
+![alt text](Velocity_Plot.png "Rozkład prędkości cząstek")
