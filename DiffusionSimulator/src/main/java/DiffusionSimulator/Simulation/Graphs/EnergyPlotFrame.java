@@ -39,7 +39,7 @@ public class EnergyPlotFrame extends JFrame {
         PlotPanel plotPanel = new PlotPanel(model);
         add(plotPanel, BorderLayout.CENTER);
 
-        XLabel = new PlotXLabel(model,"Energy [%] E_max = "," eV");
+        XLabel = new PlotXLabel(model,"Energy [%] E_max = "," zeV");
         add(XLabel, BorderLayout.SOUTH);
         add(new PlotYLabel(model), BorderLayout.WEST);
 

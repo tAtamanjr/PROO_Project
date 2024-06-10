@@ -38,7 +38,7 @@ public class VelocityPlotFrame extends JFrame {
 
         PlotPanel plotPanel = new PlotPanel(model);
         add(plotPanel, BorderLayout.CENTER);
-        XLabel = new PlotXLabel(model,"Velocity [%] v_max = "," m/s");
+        XLabel = new PlotXLabel(model,"Velocity [%] v_max = "," microns/s");
         add(XLabel, BorderLayout.SOUTH);
         add(new PlotYLabel(model), BorderLayout.WEST);
 
